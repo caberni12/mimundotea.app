@@ -1,0 +1,2 @@
+MI MUNDO TEA R50 — GitHub Pages
+Sube SOLO todos los archivos de esta carpeta a la raíz de tu repositorio (incluido .nojekyll). Settings > Pages > Deploy from a branch > main > / (root). La portada es index.html, aplicación app.html. Registro y notificaciones requieren el Apps Script R50 de la carpeta privada. No publiques el proyecto completo ni sus claves. Se conserva la conexión original de YouTube por solicitud del propietario; toda configuración del cliente es visible en GitHub. No necesitas Node ni compilación para GitHub Pages.

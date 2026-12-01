@@ -1,2 +1,7 @@
-MI MUNDO TEA R51 — GitHub Pages
-Sube SOLO todos los archivos de esta carpeta a la raíz de tu repositorio (incluido .nojekyll). Settings > Pages > Deploy from a branch > main > / (root). La portada es index.html, aplicación app.html. Registro y notificaciones requieren el Apps Script R50 de la carpeta privada. No publiques el proyecto completo ni sus claves. Se conserva la conexión original de YouTube por solicitud del propietario; toda configuración del cliente es visible en GitHub. No necesitas Node ni compilación para GitHub Pages.
+MI MUNDO TEA R52 — GitHub Pages
+1. Sube TODO el contenido de esta carpeta a la raíz de la rama main, no la carpeta contenedora ni el ZIP.
+2. Conserva .nojekyll y la carpeta media/ completa (176 recursos). Usa Git o GitHub Desktop; si subes por el navegador, hazlo en varios lotes conservando la carpeta media.
+3. Settings > Pages > Deploy from a branch > main > / (root). No hace falta un workflow personalizado de Actions.
+4. La portada es index.html. La aplicación es app.html?r=52. Espera el despliegue de Pages y abre esa dirección. Si persiste una interfaz antigua, recarga con Ctrl+F5; si es PWA, ciérrala y vuelve a abrirla.
+5. No publiques el ZIP completo del proyecto. Se conserva la conexión existente de usuarios y YouTube. No se necesita modificar Apps Script si ya se encuentra desplegado R50-notifications.
+Los recursos de web se guardan en caché cuando se usan; la primera descarga de cada imagen requiere conexión. Android/Windows incluyen todos los recursos locales.

@@ -1,11 +1,13 @@
-MI MUNDO TEA — R56 WEB / GITHUB PAGES
+MI MUNDO TEA — R57 WEB / GITHUB PAGES
 
 1. Descomprime este ZIP. Copia TODO su contenido a la raíz de la rama main de mimundotea.app (no subas el ZIP). Mantén la carpeta media/ completa y el archivo .nojekyll. No cambies nombres ni mayúsculas.
 2. Conserva index.html (portal informativo) y app.html (aplicación oficial) al mismo nivel. Incluye portal.css, styles.css (compatibilidad con documentos antiguos), app.css, scripts, imágenes y manifest.
 3. Settings > Pages > Deploy from a branch > main > / (root). No necesitas un flujo personalizado de Actions. Verifica que la publicación termine correctamente.
 4. Portal: https://caberni12.github.io/mimundotea.app/
-   Aplicación: https://caberni12.github.io/mimundotea.app/app.html?r=56
+   Aplicación: https://caberni12.github.io/mimundotea.app/app.html?r=57
 5. Si estabas usando R54, recarga con Ctrl+F5 en el PC. En la PWA, cierra y vuelve a abrir; si aún aparece el estilo antiguo, usa una ventana privada para comprobar la versión nueva. No borres los datos del sitio, porque allí pueden estar los perfiles locales.
 6. No es necesario modificar Apps Script ni recompilar Android o Windows para esta corrección web. Las configuraciones de usuarios y YouTube se conservan.
 
-R56: avatar visible en encabezado móvil y paneles adultos; cerebro y retratos de animación integrados en app.js. Mantener media/ para el resto de recursos.
+R57: avatar visible en encabezado móvil y paneles adultos; cerebro y retratos de animación integrados en app.js. Mantener media/ para el resto de recursos.
+
+R57: logo original transparente integrado, tarjetas y rutinas adaptables, version y cache renovadas. No se borran perfiles ni se modifica la configuracion existente.

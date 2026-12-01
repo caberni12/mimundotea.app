@@ -626,3 +626,57 @@ body.home-mode #main,body.routine-mode #main{height:auto;overflow:visible;paddin
 @media(max-width:700px){.r18-welcome{grid-template-columns:clamp(60px,19vw,86px) minmax(0,1fr) 64px;gap:8px;padding:12px}.r18-logo{max-height:100px;width:100%}.r18-welcome h1{font-size:clamp(1.3rem,5vw,1.8rem)}#main .r18-tile{min-height:145px!important;padding:10px 7px!important}#main .r57-routines{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#main .step .steptext{flex:1 1 120px;min-width:0}#main .step>button{flex:1 1 85px}}
 @media(max-width:350px){.r18-welcome{grid-template-columns:64px minmax(0,1fr)}.r18-guide{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:8px;width:auto}.r18-guide .r33-avatar-box{width:42px;height:42px;flex:none}#main .r57-routines{grid-template-columns:minmax(0,1fr)}body.r51-signed .top{flex-wrap:wrap}}
 @media(min-width:701px) and (max-height:650px){.r18-welcome{padding:10px 16px}.r18-logo{max-height:92px}#main .r18-tile{min-height:126px!important;padding:9px!important;gap:4px}#main .r18-tile-art,#main .r18-tile-art svg,#main .r18-tile-art img{width:56px;height:56px}.r18-home-grid{gap:10px}}
+
+/* R59: compact sign-in, non-overlapping header and one support disclosure. */
+body.r44-locked .top{position:relative!important;top:auto!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;height:auto!important;min-height:64px!important;gap:10px!important;padding:9px clamp(10px,3vw,26px)!important;box-sizing:border-box}
+body.r44-locked .top .brand-cluster{flex:1 1 auto!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;width:auto!important;min-width:0!important}
+body.r44-locked .top .r33-access-brand{font-size:clamp(.78rem,3vw,1rem);min-width:0;white-space:normal;line-height:1.2}
+body.r44-locked .top .r33-access-brand svg{display:none!important}
+body.r44-locked .top .topright{display:flex!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;flex-wrap:nowrap!important;gap:0!important;align-items:center!important}
+body.r44-locked .top #guideAccess{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;flex:0 0 40px!important;padding:1px!important}
+body.r44-locked .top .r30-language{display:flex!important;flex:0 0 auto!important;gap:0!important;margin:0!important;min-width:0!important;width:auto!important}
+body.r44-locked .top .r30-language>span,body.r44-locked #r31VoiceTest,body.r44-locked #r27Contact{display:none!important}
+body.r44-locked .top .r30-language select{width:auto!important;min-width:0!important;max-width:110px!important;padding:7px 4px!important;font-size:.85rem;min-height:44px}
+body.r44-locked .shell{display:block!important;max-width:100%;width:100%;min-height:0!important}
+body.r44-locked #main{width:100%;max-width:600px;margin:0 auto;padding:clamp(10px,3vw,24px) clamp(10px,3vw,24px) 24px!important;min-height:0!important;overflow:visible!important}
+body.r44-locked .r42-access{width:100%;max-width:100%;min-width:0}
+body.r44-locked .r42-top{margin:0 auto 8px;padding:0 4px;max-width:440px}
+body.r44-locked .r59-auth{width:100%;max-width:440px!important;margin:0 auto!important;padding:clamp(14px,4vw,26px)!important;border-radius:24px;box-shadow:0 10px 30px #173c4510;overflow:visible}
+.r59-auth .r59-brand{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:9px;font-size:.72rem;letter-spacing:.12em;font-weight:800;color:var(--accent)}
+.r59-auth .r59-brand img{display:block;width:54px;height:54px;object-fit:contain;flex:none}
+.r59-auth h1{text-align:center;font-size:clamp(1.4rem,5vw,1.95rem)!important;line-height:1.2;margin:0 0 6px!important}
+.r59-auth>p{font-size:.9rem;text-align:center;margin:0 0 16px;color:var(--muted)}
+.r59-auth .r42-form{gap:10px;margin:14px 0!important}
+.r59-auth .r42-form label{font-size:.9rem;line-height:1.35}
+.r59-auth .r42-form input:not([type=checkbox]),.r59-auth .r42-form select{min-height:48px;font-size:1rem;padding:9px 12px}
+.r59-auth .r42-form>button{width:100%;min-height:48px;border-radius:14px;font-size:1rem}
+.r59-auth .r59-remember{display:flex;align-items:center;gap:9px;font-size:.83rem!important;font-weight:500;line-height:1.35}
+.r59-remember input{width:20px!important;height:20px!important;flex:0 0 20px;margin:0}.r59-remember small{display:block;color:var(--muted);font-size:.75rem;font-weight:400}
+.r59-help{max-width:440px;margin:12px auto 0;text-align:center;min-width:0}
+.r59-help>small{display:block;color:var(--muted);font-size:.72rem;line-height:1.4;margin-top:12px;overflow-wrap:anywhere}
+.r59-disclosure{width:100%;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;text-align:left}
+.r59-disclosure summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;min-height:46px;font-weight:650;font-size:.88rem;line-height:1.4;cursor:pointer;list-style:none;overflow-wrap:anywhere}
+.r59-disclosure summary::-webkit-details-marker{display:none}.r59-disclosure summary::after{content:'⌄';font-size:1.15rem;flex:none;color:var(--accent)}.r59-disclosure[open] summary::after{content:'⌃'}
+.r59-disclosure summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.r59-menu{display:grid;gap:0;padding:0 9px 8px;border-top:1px solid var(--line)}
+.r59-menu button,.r59-menu button.outline{display:block;width:100%;min-height:44px;text-align:left;border:0;border-radius:8px;background:transparent;padding:9px 8px;font-size:.86rem;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}
+.r59-menu button+button{border-top:1px solid var(--line);border-radius:0}
+@media(max-width:320px){body.r44-locked .top{gap:4px!important;padding:8px 7px!important}body.r44-locked .top .brand-cluster{gap:4px!important}body.r44-locked .top .r30-language select{max-width:88px!important;font-size:.76rem}.r59-auth .r59-brand img{width:44px;height:44px}}
+
+/* R60 – signed-in account, compact and responsive; no additional button. */
+#r60Identity[hidden]{display:none!important}
+.r60-identity{display:flex;align-items:center;justify-content:flex-start;gap:6px;min-width:0;max-width:100%;color:var(--ink);font-size:.82rem;line-height:1.3;padding:6px 9px;border:1px solid var(--line);background:var(--surface);border-radius:12px;box-sizing:border-box}
+.r60-user-icon{flex:0 0 19px;color:var(--accent)}
+.r60-name{font-weight:750;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal;white-space:normal}
+.r60-role{color:var(--muted);font-weight:650;flex:0 0 auto;white-space:normal;overflow-wrap:normal}
+.r60-separator{color:var(--muted);flex:none}
+body.r51-signed .top{display:flex!important;flex-wrap:wrap!important;height:auto!important;align-items:center!important}
+body.r51-signed .top .brand-cluster{order:0;min-width:0}
+body.r51-signed .top .topright{order:2;min-width:0}
+body.r51-signed .top #r60Identity{order:1;flex:0 1 auto;max-width:42%}
+@media(max-width:700px){
+ body.r51-signed .top .brand-cluster{flex:1 1 100px!important;min-width:0!important;max-width:100%}
+ body.r51-signed .top .topright{order:1;flex:0 1 auto!important;max-width:100%;flex-wrap:wrap!important}
+ body.r51-signed .top #r60Identity{order:2;flex:1 1 100%;max-width:100%;padding:5px 8px;font-size:.78rem;border-radius:10px}
+}
+@media(max-width:320px){.r60-identity{gap:4px}.r60-role{font-size:.72rem}}

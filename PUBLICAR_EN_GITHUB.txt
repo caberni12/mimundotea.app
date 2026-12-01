@@ -1,4 +1,4 @@
-MI MUNDO TEA — R58 WEB / GITHUB PAGES — CARPETA PLANA
+MI MUNDO TEA — R60 WEB / GITHUB PAGES — CARPETA PLANA
 
 1. Descomprime el ZIP. TODOS los archivos están al mismo nivel. No hay carpetas internas.
 2. En el repositorio mimundotea.app, rama main, usa Add file > Upload files. Selecciona archivos sueltos de la carpeta descomprimida. Si el navegador limita el número de archivos, sube en tandas hasta incluirlos todos. Confirma cada tanda con Commit changes. No subas el ZIP.
@@ -6,8 +6,8 @@ MI MUNDO TEA — R58 WEB / GITHUB PAGES — CARPETA PLANA
 4. Las imágenes antes guardadas bajo media/ ahora son media-*.jpg/png/webp y pic-*.png en la raíz. No necesitas subir la antigua carpeta media/. Si ya está publicada, no es necesario eliminarla.
 5. Settings > Pages > Deploy from a branch > main > / (root). Espera a que finalice la publicación.
 6. Portal: https://caberni12.github.io/mimundotea.app/
-   App: https://caberni12.github.io/mimundotea.app/app.html?r=58
+   App: https://caberni12.github.io/mimundotea.app/app.html?r=60
 7. Ctrl+F5 o una ventana privada para verificar la versión nueva. No borres los datos del sitio: pueden contener perfiles locales.
 
-R58 deriva de R57. Conserva los módulos, usuarios, configuración Apps Script, YouTube y la animación del asistente. El catálogo incluido de imágenes y pictogramas es local; la búsqueda ampliada de ARASAAC sigue requiriendo internet. Las imágenes incrustadas en el código y los pictogramas SVG se conservan.
+R60 deriva de R58. Añade acceso simplificado y restauración local temporal del cuidador. Conserva los módulos, usuarios, configuración Apps Script, YouTube y la animación del asistente. El catálogo incluido de imágenes y pictogramas es local; la búsqueda ampliada de ARASAAC sigue requiriendo internet. Las imágenes incrustadas en el código y los pictogramas SVG se conservan.
 No incluye recompilación APK/EXE. No requiere cambios en Apps Script.

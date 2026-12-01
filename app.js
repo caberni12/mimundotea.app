@@ -1350,11 +1350,11 @@ function r27Mount() {
     if (!b)
         return;
     r28ContactAuthorized = false;
-    b.hidden = false;
+    b.hidden = !r42Session || !r42Session.user;
     b.classList.toggle('r27-child', role === 'child');
     b.querySelector('.r27-label').textContent = 'Contacto y aportes';
     b.setAttribute('aria-label', role === 'child' ? 'Contacto para adultos' : 'WhatsApp, contacto y aportes voluntarios');
-    document.body.classList.add('r27-contact-visible');
+    document.body.classList.toggle('r27-contact-visible', !b.hidden);
     r27UpdatePosition();
 }
 function r27Open() {
@@ -1402,15 +1402,14 @@ function r26Mount() {
         }
         return;
     }
-    if (screen === 'access' || screen === 'home' || (screen === 'adult' && adult)) {
-        const panel = document.createElement('section');
-        panel.className = 'r26-help';
-        panel.innerHTML = `<div><strong>${esc(R26_AUTHOR)}</strong><small>Mi Mundo TEA · Comunicación, aprendizaje y autonomía</small></div>${screen === 'home' ? '' : `<div class="r26-help-actions"><button type="button" class="outline" data-r26="manual">📖 Manual de uso y configuración</button><button type="button" class="outline" data-r26="contact">Contacto y aportes voluntarios</button></div><div class="r28-public-contact"><button type="button" data-r26-link="whatsapp">WhatsApp · +56 9 6861 3559</button><button type="button" data-r26-link="email">serviciosinformaticosas@gmail.com</button><button type="button" data-r26-link="web">serviciosinformaticosas.cl</button></div>`}`;
-        if (screen === 'adult')
-            main.prepend(panel);
-        else
-            main.append(panel);
+    if (screen === 'access') {
+        const t = r42T, panel = document.createElement('footer');
+        panel.className = 'r59-help';
+        panel.setAttribute('data-r30-preserve','');
+        panel.innerHTML = `<details class="r59-disclosure"><summary>${t('Ayuda, contacto y aportes','Help, contact and contributions')}</summary><div class="r59-menu"><button type="button" data-r26="manual">${t('Manual de uso y configuración','User and setup manual')}</button><button type="button" data-r26="contact">${t('Contacto y aportes voluntarios','Contact and voluntary contributions')}</button><button type="button" data-r36-open>${t('Ver bienvenida','See welcome')}</button></div></details><small>${esc(R26_AUTHOR)} · Mi Mundo TEA</small>`;
+        main.append(panel);
     }
+
 }
 document.addEventListener('click', e => {
     var _a;
@@ -1452,7 +1451,7 @@ document.addEventListener('input', e => {
     });
     $('#r26ManualCount').textContent = count ? count + (r30Lang === 'en' ? ' topics' : ' temas') : (r30Lang === 'en' ? 'No matches. Try another word.' : 'No hay coincidencias. Prueba otra palabra.');
 });
-const VERSION = '1.0.13 R57', KEY = 'mimundo-tea-v1', $ = s => document.querySelector(s), esc = v => String(v !== null && v !== void 0 ? v : '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8), today = () => new Date().toLocaleDateString('en-CA'), clone = x => JSON.parse(JSON.stringify(x));
+const VERSION = '1.0.13 R60', KEY = 'mimundo-tea-v1', $ = s => document.querySelector(s), esc = v => String(v !== null && v !== void 0 ? v : '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8), today = () => new Date().toLocaleDateString('en-CA'), clone = x => JSON.parse(JSON.stringify(x));
 const groups = { 'Expresarme': '👤|Yo;💬|Quiero;🙅|No quiero;✅|Sí;❌|No;🤚|Ayuda;🔁|Otra vez;⏳|Esperar;🛑|Parar;🙋|Mi turno;👉|Eso;❓|No entiendo;👋|Hola;🙏|Gracias;🗣️|Escúchame;👍|Me gusta;👎|No me gusta;🆓|Elegir', 'Necesidades': '💧|Agua;🍽️|Tengo hambre;🚽|Baño;😴|Descansar;🧥|Tengo frío;☀️|Tengo calor;🩹|Me duele;🔇|Silencio;🫂|Un abrazo;🧍|Espacio;🎧|Audífonos;🪥|Lavar dientes;🧼|Lavar manos;🛁|Ducha;💊|Necesito a un adulto', 'Comida': '🍎|Manzana;🍌|Plátano;🍞|Pan;🥛|Leche;🍚|Arroz;🍗|Pollo;🥣|Sopa;🍝|Fideos;🥕|Zanahoria;🧃|Jugo;🥚|Huevo;🍓|Frutilla', 'Personas y lugares': '🏠|Casa;🏫|Colegio;👩|Mamá;👨|Papá;🧑|Cuidador;👩‍🏫|Profe;🧑‍⚕️|Profesional;🧒|Amigo;🛒|Tienda;🌳|Parque;🚌|Bus;🏥|Centro de salud', 'Actividades': '🎮|Jugar;📚|Leer;🎨|Dibujar;🎵|Música;🚶|Caminar;🧱|Construir;📺|Ver un video;⚽|Pelota;🧩|Rompecabezas;🛏️|Dormir;🎒|Preparar mochila', 'Emociones': '😊|Feliz;😢|Triste;😠|Enojado;😟|Preocupado;😨|Asustado;😌|Tranquilo;😵‍💫|Abrumado;😕|Confundido;😴|Cansado;🤔|No sé' };
 
 // R53: curated offline visual vocabulary. Prior IDs remain stable.
@@ -1483,6 +1482,29 @@ function fresh() { let p = profile(); return { version: 1, active: p.id, profile
 // R42 account UI. Included before the application's first render.
 const R42_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzQz-afBxC93Zxz77t4phSrJHs7dskmr5rOFwSpZ1LjqNwbsuvwX-OSJuS94C21oRFh/exec'; // Set the deployed /exec URL here, then rebuild. No secrets in client.
 const R51_SESSION_KEY = KEY + ':session:r51';
+const R59_CACHE_KEY = KEY + ':session:r59-local';
+const R59_MAX_LEASE = 8 * 3600000;
+const R59_LEGACY_LEASE = 15 * 60000;
+let r59RememberDevice = true;
+let r59LastCheck = 0;
+// A local lease restores only a previously verified caregiver workspace. It is
+// never used as server authorization, and never restores admin/professional roles.
+function r59ReadCache(token) {
+    try {
+        const c = JSON.parse(localStorage.getItem(R59_CACHE_KEY) || 'null');
+        if (!c || c.token !== token || !r51ValidUser(c.user) || c.user.role !== 'caregiver' || !Number.isFinite(c.until) || c.until <= Date.now() || c.until > Date.now() + R59_MAX_LEASE || !Number.isFinite(c.savedAt) || c.savedAt > Date.now() || c.until > c.savedAt + R59_MAX_LEASE) return null;
+        return c;
+    } catch (_) { return null; }
+}
+function r59WriteCache(session) {
+    try {
+        localStorage.removeItem(R59_CACHE_KEY);
+        if (!r59RememberDevice || !session || !r51ValidUser(session.user) || session.user.role !== 'caregiver' || !Number.isFinite(session.localUntil) || session.localUntil <= Date.now()) return;
+        const u = session.user;
+        localStorage.setItem(R59_CACHE_KEY, JSON.stringify({token: session.token, user: {id:u.id, name:u.name, email:u.email, role:u.role, status:u.status}, until:session.localUntil, legacy:!!session.legacy, savedAt:Date.now()}));
+    } catch (_) { }
+}
+
 let r51Restoring = false;
 let r52AccountPage='home', r52AdultPage='home', r52UsersReady=false, r52LinksReady=false, r52PageLoading=false, r52PageError='', r52LoadSerial=0;
 function r52Reset(){r52AccountPage='home';r52AdultPage='home';r52UsersReady=false;r52LinksReady=false;r52PageLoading=false;r52PageError='';r52LoadSerial++;}
@@ -1583,6 +1605,7 @@ function r42Lock(remote = true) {
     if (old && remote)
         r42Api('logout').catch(() => { });
     r51ClearSession();
+    r59LastCheck = 0;
     r52Reset();
     r42Epoch++;
     r42Session = null;
@@ -1601,6 +1624,7 @@ function r42Lock(remote = true) {
 }
 function r51ClearSession() { try {
     localStorage.removeItem(R51_SESSION_KEY);
+    localStorage.removeItem(R59_CACHE_KEY);
 }
 catch (_) { } }
 function r51StoredToken() { try {
@@ -1610,11 +1634,14 @@ function r51StoredToken() { try {
 catch (_) {
     return null;
 } }
-function r51Remember() { if (r42Session)
+function r51Remember() {
+    if (!r42Session) return;
     try {
+        if (!r59RememberDevice) { r51ClearSession(); return; }
         localStorage.setItem(R51_SESSION_KEY, r42Session.token);
-    }
-    catch (_) { } }
+        r59WriteCache(r42Session);
+    } catch (_) { }
+}
 function r51ValidUser(u) { return !!u && typeof u.id === 'string' && u.status === 'active' && ['caregiver', 'professional', 'admin'].includes(u.role); }
 function r51Landing() {
     if (!r42Session || !r51ValidUser(r42Session.user))
@@ -1630,39 +1657,51 @@ function r51Landing() {
 function r51Restore() {
     return __awaiter(this, void 0, void 0, function* () {
         const token = r51StoredToken();
-        if (!token || r51Restoring || r42Session || r42Busy)
+        if (!token || r51Restoring || r42Session || r42Busy) return;
+        r59RememberDevice = true;
+        const cached = r59ReadCache(token);
+        if (cached) {
+            const candidate = {token, user:cached.user, localUntil:cached.until, legacy:!!cached.legacy};
+            r42Session = candidate;
+            r42Epoch++;
+            r42Load(candidate.user);
+            r51Landing();
+            r42Status = '';
+            render();
+            // Let the first frame paint before checking the server; no spinner.
+            setTimeout(() => { if (r42Session === candidate) r44Check(true); }, 1500);
             return;
+        }
         r51Restoring = true;
-        r42Status = r42T('Restaurando tu sesión…', 'Restoring your session…');
-        render();
-        const candidate = { token, user: null };
+        r42Status = r42T('Comprobando tu acceso guardado…', 'Checking your saved access…');
+        const candidate = {token, user:null};
         r42Session = candidate;
+        render();
         try {
             const d = yield r42Api('me');
-            if (r42Session !== candidate || !r51ValidUser(d.user))
-                throw Error('AUTH');
+            if (r42Session !== candidate) return;
+            if (!r51ValidUser(d.user)) throw Error('AUTH');
             candidate.user = d.user;
+            // Old tokens have no issued-at metadata in the current backend.
+            // Cache them for a short window only, renewed after an online check.
+            if (d.user.role === 'caregiver') {
+                candidate.localUntil = Date.now() + R59_LEGACY_LEASE;
+                candidate.legacy = true;
+            }
+            r59LastCheck = Date.now();
             r42Load(d.user);
             r51Landing();
             r42Status = '';
             r51Remember();
-
-        }
-        catch (e) {
+        } catch (e) {
+            if (r42Session !== candidate && r42Session !== null) return;
             if (r42Session === candidate) {
-                r42Session = null;
-                r42Data = null;
-                r42AdminUsers = [];
-                role = null;
-                adult = false;
-                screen = 'access';
-                state = fresh();
+                r42Session = null; r42Data = null; r42AdminUsers = [];
+                role = null; adult = false; screen = 'access'; state = fresh();
             }
-            if (e.message === 'AUTH')
-                r51ClearSession();
+            if (e.message === 'AUTH') r51ClearSession();
             r42Status = r42Error(e.message);
-        }
-        finally {
+        } finally {
             r51Restoring = false;
             render();
         }
@@ -1701,17 +1740,14 @@ function r42Field(label, name, type = 'text', val = '', extra = '') { return `<l
 function r42Form(action, inner, button) { return `<form class="stack r42-form" data-r42-form="${action}">${inner}<button class="primary" type="submit" ${r42Busy ? 'disabled' : ''}>${button}</button></form>`; }
 function r42Role() { return `<label>${r42T('Tipo de cuenta', 'Account type')}<select name="role"><option value="caregiver">${r42T('Cuidador', 'Caregiver')}</option><option value="professional">${r42T('Profesional', 'Professional')}</option></select></label>`; }
 function r42Auth() {
-    const t = r42T, em = r42Field(t('Correo electrónico', 'Email'), 'email', 'email', r42Email, 'autocomplete="email" maxlength="160"'), pw = r42Field(t('Contraseña (mínimo 12 caracteres)', 'Password (at least 12 characters)'), 'password', 'password', '', 'minlength="12" maxlength="128" autocomplete="' + (r42Mode === 'login' ? 'current-password' : 'new-password') + '"'), code = r42Field(t('Código de 6 dígitos', '6-digit code'), 'code', 'text', '', 'inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"');
+    const t = r42T, em = r42Field(t('Correo electrónico','Email'),'email','email',r42Email,'autocomplete="email" maxlength="160" autocapitalize="none" spellcheck="false"'), pw = r42Field(r42Mode==='login'?t('Contraseña','Password'):t('Contraseña (mínimo 12 caracteres)','Password (at least 12 characters)'),'password','password','','minlength="12" maxlength="128" autocomplete="'+(r42Mode==='login'?'current-password':'new-password')+'"'), code = r42Field(t('Código de 6 dígitos','6-digit code'),'code','text','','inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"');
     let f = '';
-    if (r42Mode === 'register')
-        f = r42Form('register', r42Field(t('Nombre', 'Name'), 'name', 'text', '', 'maxlength="100"') + em + r42Role() + pw, t('Registrarme', 'Register'));
-    else if (r42Mode === 'verify')
-        f = `<p>${t('Si tu cuenta está pendiente (incluido el administrador), solicita un código por correo y después crea tu contraseña.', 'If your account is pending (including the administrator), request an email code and then set your password.')}</p>` + r42Form('resend', em, t('Enviar / reenviar código', 'Send / resend code')) + r42Form('verify', em + code + pw, t('Activar cuenta y contraseña', 'Activate account and password'));
-    else if (r42Mode === 'reset')
-        f = r42Form('resetStart', em, t('Enviar código', 'Send code')) + r42Form('resetFinish', em + code + pw, t('Cambiar contraseña', 'Change password'));
-    else
-        f = r42Form('login', em + pw, t('Ingresar', 'Sign in'));
-    return `<section class="panel r42-panel r44-auth"><div class="r44-version">MI MUNDO TEA · R52</div><h1>${t('Acceso a Mi Mundo TEA', 'Sign in to Mi Mundo TEA')}</h1><p>${t('Para usar la aplicación, inicia sesión con tu propia cuenta o regístrate como cuidador o profesional.', 'To use the app, sign in with your own account or register as a caregiver or professional.')}</p><div class="r44-auth-tabs" role="group" aria-label="${t('Acceso o registro', 'Sign in or register')}"><button type="button" data-r42-action="login" aria-pressed="${r42Mode === 'login'}" class="${r42Mode === 'login' ? 'primary' : 'outline'}">${t('Iniciar sesión', 'Sign in')}</button><button type="button" data-r42-action="register" aria-pressed="${r42Mode === 'register'}" class="${r42Mode === 'register' ? 'primary' : 'outline'}">${t('Crear usuario', 'Create account')}</button></div><h2>${({ login: t('Iniciar sesión', 'Sign in'), register: t('Registro de cuidador o profesional', 'Caregiver or professional registration'), verify: t('Verificar correo electrónico', 'Verify email'), reset: t('Recuperar contraseña', 'Reset password') })[r42Mode]}</h2>${!r42Url() ? `<p role="alert">${t('Servidor sin configurar.', 'Server not configured.')}</p>` : ''}${f}<div class="actions r42-actions">${r42Btn(t('Activar cuenta / administrador', 'Activate account / administrator'), 'verify')}${r42Btn(t('Recuperar contraseña', 'Reset password'), 'reset')}</div></section>`;
+    if (r42Mode === 'register') f = r42Form('register',r42Field(t('Nombre','Name'),'name','text','','maxlength="100"')+em+r42Role()+pw,t('Registrarme','Register'));
+    else if (r42Mode === 'verify') f = `<p>${t('Solicita el código de tu correo para activar tu cuenta.','Request an email code to activate your account.')}</p>`+r42Form('resend',em,t('Enviar / reenviar código','Send / resend code'))+r42Form('verify',em+code+pw,t('Activar cuenta y contraseña','Activate account and password'));
+    else if (r42Mode === 'reset') f = r42Form('resetStart',em,t('Enviar código','Send code'))+r42Form('resetFinish',em+code+pw,t('Cambiar contraseña','Change password'));
+    else f = r42Form('login',em+pw+`<label class="check r59-remember"><input name="remember" type="checkbox" checked> <span>${t('Recordar acceso en este dispositivo','Remember access on this device')}<small>${t('Desmarca en equipos compartidos.','Uncheck on shared devices.')}</small></span></label>`,t('Ingresar','Sign in'));
+    const title = ({login:t('Iniciar sesión','Sign in'),register:t('Crear cuenta','Create account'),verify:t('Activar cuenta','Activate account'),reset:t('Recuperar contraseña','Reset password')})[r42Mode];
+    return `<section class="panel r42-panel r44-auth r59-auth"><div class="r59-brand"><img src="./logo-mimundo-r57.png" alt="" width="64" height="64"><span>MI MUNDO TEA</span></div><h1>${title}</h1>${r42Mode==='login'?`<p>${t('Tu espacio para comunicarte y aprender.','Your space to communicate and learn.')}</p>`:''}${!r42Url()?`<p role="alert">${t('Servidor sin configurar.','Server not configured.')}</p>`:''}${f}${r42Mode==='login'?`<details class="r59-disclosure r59-account-options"><summary>${t('Otras opciones de acceso','Other sign-in options')}</summary><div class="r59-menu">${r42Btn(t('Crear usuario','Create account'),'register')}${r42Btn(t('Activar cuenta / administrador','Activate account / administrator'),'verify')}${r42Btn(t('Recuperar contraseña','Reset password'),'reset')}</div></details>`:r42Btn(t('Volver al ingreso','Back to sign in'),'login')}</section>`;
 }
 function r42Links() { const t = r42T, u = r42Session.user, links = r42Data ? r42Data.links : []; return `<section class="panel r42-panel"><h2>${t('Vinculaciones profesionales', 'Professional links')}</h2>${u.role === 'caregiver' ? r42Form('invite', r42Field(t('Correo del profesional', 'Professional email'), 'email', 'email', '', 'maxlength="160"') + `<label>${t('Perfil infantil local', 'Local child profile')}<select name="profile">${state.profiles.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select></label>` + r42Field(t('Alias compartido (sin datos sensibles)', 'Shared alias (no sensitive data)'), 'alias', 'text', '', 'maxlength="80"') + `<label class="check"><input type="checkbox" required name="consent">${t('Autorizo compartir el alias y vincular al profesional.', 'I authorize sharing the alias and linking this professional.')}</label>`, t('Invitar profesional', 'Invite professional')) : ''}${links.length ? links.map(l => `<article class="r42-item"><strong>${esc(l.alias)}</strong><p>${esc(l.other ? l.other.name + ' · ' + l.other.email : '—')}</p><p>${l.status === 'active' ? t('Vinculado', 'Linked') : t('Pendiente de aceptación', 'Awaiting acceptance')}</p><div class="actions r42-actions">${u.role === 'professional' && l.status === 'pending' ? r42Btn(t('Aceptar', 'Accept'), 'accept', l.id) : ''}${r42Btn(t('Revocar vínculo', 'Revoke link'), 'revoke', l.id)}</div>${l.status === 'active' && u.role === 'caregiver' ? r42Form('share', `<input type="hidden" name="id" value="${esc(l.id)}"><label>${t('Material compartido (opcional, sin información clínica, fotos ni datos identificativos)', 'Shared material (optional, no clinical or identifying data or photos)')}<textarea name="materials" maxlength="10000">${esc(l.materials || '')}</textarea></label>`, t('Guardar material compartido', 'Save shared material')) : ''}${l.status === 'active' && u.role === 'professional' ? `<h3>${t('Perfil autorizado · material compartido', 'Authorized profile · shared material')}</h3><p class="r42-material">${esc(l.materials || t('El cuidador aún no ha compartido material.', 'The caregiver has not shared material yet.'))}</p>` : ''}</article>`).join('') : `<p>${t('Sin vinculaciones.', 'No links.')}</p>`}</section>`; }
 function r42Admin() { const t = r42T; return `<section id="r48-management" class="panel r42-panel"><h2>${t('Administración de usuarios', 'User administration')}</h2>${r42Form('adminCreate', r42Field(t('Nombre', 'Name'), 'name', 'text', '', 'maxlength="100"') + r42Field(t('Correo', 'Email'), 'email', 'email', '', 'maxlength="160"') + r42Role() + r42Field(t('Contraseña temporal', 'Temporary password'), 'password', 'password', '', 'minlength="12" maxlength="128" autocomplete="new-password"'), t('Crear usuario y enviar código', 'Create user and send code'))}${r42AdminUsers.map(u => `<article class="r42-item"><strong>${esc(u.email)}</strong><p>${esc(u.role)} · ${esc(u.status)}</p>${u.role !== 'admin' ? r42Form('adminEdit', `<input type="hidden" name="id" value="${esc(u.id)}">` + r42Field(t('Nombre', 'Name'), 'name', 'text', u.name, 'maxlength="100"') + `<label>${t('Estado', 'Status')}<select name="status">${['pending', 'active', 'disabled'].map(x => `<option value="${x}" ${x === u.status ? 'selected' : ''}>${x}</option>`).join('')}</select></label>`, t('Guardar cambios', 'Save changes')) + r42Btn(t('Eliminar cuenta', 'Delete account'), 'adminDelete', u.id) : ''}</article>`).join('')}</section><section class="panel r42-panel"><h2>${t('Enviar notificación', 'Send notification')}</h2><p>${t('Envía un aviso a una cuenta activa o a todas. Aparecerá en su campanita.', 'Send a notice to one active account or everyone. It will appear in their notification bell.')}</p>${r42Form('message', `<label>${t('Destinatario', 'Recipient')}<select name="to"><option value="all">${t('Todos los usuarios', 'All users')}</option>${r42AdminUsers.filter(u => u.status === 'active').map(u => `<option value="${esc(u.id)}">${esc(u.name)} · ${esc(u.email)}</option>`).join('')}</select></label><label>${t('Mensaje', 'Message')}<textarea required name="text" maxlength="2000"></textarea></label>`, t('Enviar', 'Send'))}</section>`; }
@@ -1771,7 +1807,7 @@ function r42Account() {
  }
  return header+panel.outerHTML;
 }
-function r42Access() { const logged=r42Session&&r42Session.user; return `<div data-r30-preserve class="r42-access r52-access"><div class="r42-top" ${logged&&!r42Status?'hidden':''}>${logged?'':'<button type="button" class="outline" data-r36-open>'+r42T('Ver bienvenida','See welcome')+'</button>'}<p id="r42status" role="status">${esc(r42Status)}</p></div>${r51Restoring?'<section class="panel r42-panel" role="status">'+r42T('Comprobando tu sesión guardada…','Checking your saved session…')+'</section>':logged?r42Account():r42Auth()+(r51StoredToken()?r42Btn(r42T('Reintentar sesión guardada','Retry saved session'),'restore'):'')}</div>`;}
+function r42Access() { const logged=r42Session&&r42Session.user; return `<div data-r30-preserve class="r42-access r52-access"><div class="r42-top" ${!r42Status?'hidden':''}><p id="r42status" role="status">${esc(r42Status)}</p></div>${r51Restoring?'<section class="panel r42-panel" role="status">'+r42T('Comprobando tu acceso guardado…','Checking your saved access…')+'</section>':logged?r42Account():r42Auth()+(r51StoredToken()?r42Btn(r42T('Reintentar sesión guardada','Retry saved session'),'restore'):'')}</div>`;}
 function r42Refresh(){return __awaiter(this,void 0,void 0,function*(){
  const session=r42Session,page=r52AccountPage;if(!session||!session.user)return;
  if(session.user.role==='admin'&&['users','messages'].includes(page)){const x=yield r42Api('adminList');if(r42Session===session){r42AdminUsers=x.users;r52UsersReady=true;}}
@@ -1808,6 +1844,8 @@ function r42Install() {
         e.stopImmediatePropagation();
         const p = Object.fromEntries(new FormData(f));
         const a = f.dataset.r42Form;
+        const rememberDevice = p.remember === 'on';
+        delete p.remember;
         r42Run(() => __awaiter(this, void 0, void 0, function* () {
             if (a === 'migrate') {
                 yield r42Api('me');
@@ -1827,12 +1865,15 @@ function r42Install() {
                 p.materials = null;
             if (a === 'message' && p.to === 'all' && !confirm(r42T('¿Enviar esta notificación a todos los usuarios activos?', 'Send this notification to all active users?')))
                 return;
+            const requestStarted = Date.now();
             const d = yield r42Api(a, p);
             r42Status = a === 'message' ? r42T('Notificación enviada.', 'Notification sent.') : r42T('Operación realizada.', 'Operation completed.');
             if (a === 'login') {
                 if (!d.user || d.user.status !== 'active' || !['caregiver', 'professional', 'admin'].includes(d.user.role) || !(/^[a-f0-9]{64}$/).test(d.token || ''))
                     throw Error('LOGIN');
-                r42Session = { token: d.token, user: d.user };
+                r42Session = { token: d.token, user: d.user, localUntil: d.user.role === 'caregiver' ? requestStarted + R59_MAX_LEASE : undefined, legacy:false };
+                r59RememberDevice = rememberDevice;
+                r59LastCheck = Date.now();
                 r42Epoch++;
                 r51Remember();
                 r42Load(d.user);
@@ -2134,6 +2175,25 @@ function menuIcon(id) {
     return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${menuIcons[id] || menuIcons.home}</svg>`;
 }
 function accessView() { return r42Access(); }
+// R60: identity of the authenticated account (not the selected child profile).
+function r60SyncIdentity() {
+    const badge = $('#r60Identity');
+    if (!badge) return;
+    const u = r42Session && r42Session.user;
+    if (!r51ValidUser(u)) {
+        badge.hidden = true;
+        $('#r60Name').textContent = '';
+        $('#r60Role').textContent = '';
+        badge.removeAttribute('title');
+        return;
+    }
+    const name = String(u.name || '').trim() || r42T('Mi cuenta','My account');
+    const label = ({caregiver:r42T('Cuidador','Caregiver'),professional:r42T('Profesional','Professional'),admin:r42T('Administrador','Administrator')})[u.role];
+    $('#r60Name').textContent = name;
+    $('#r60Role').textContent = label;
+    badge.title = r42T('Usuario conectado: ','Signed-in user: ') + name + ' · ' + label;
+    badge.hidden = false;
+}
 function render() {
     if (!r48Workspace()) {
         role = null;
@@ -2165,6 +2225,7 @@ function render() {
     $('#profileBadge').hidden = !role;
     $('#switchAccess').hidden = !role;
     r51GearSync();
+    r60SyncIdentity();
     $('#switchAccess').setAttribute('aria-label', r48Admin() ? r42T('Volver al panel administrador', 'Return to admin dashboard') : r42T('Cambiar acceso', 'Switch access'));
     $('#switchAccess').title = $('#switchAccess').getAttribute('aria-label');
     $('#calmAccess').hidden = role !== 'child';
@@ -4206,34 +4267,45 @@ function adultView(){
  return r52PageHeader(t(g[1],e[0]),'adult')+(panel?panel.outerHTML:'');
 }
 let r44Checking = false;
-function r44Check() {
+function r44Check(force = false) {
     return __awaiter(this, void 0, void 0, function* () {
-        if (!r42Session || !r42Session.user || document.hidden || r51Restoring || r44Checking || r42Busy)
-            return;
-        const session = r42Session;
+        if (!r42Session || !r42Session.user || document.hidden || r51Restoring || r44Checking || r42Busy) return;
+        const session = r42Session, now = Date.now();
+        const caregiver = session.user.role === 'caregiver';
+        const expired = caregiver && Number.isFinite(session.localUntil) && session.localUntil <= now;
+        if (expired && !session.legacy) {
+            r42Lock(false); r42Status = r42Error('AUTH'); render(); return;
+        }
+        if (!force && !expired && now - r59LastCheck < (caregiver ? 5 * 60000 : 60000)) return;
         r44Checking = true;
+        r59LastCheck = now;
         try {
             const d = yield r42Api('me');
-            if (r42Session === session && (!d.user || d.user.status !== 'active' || d.user.id !== session.user.id || d.user.role !== session.user.role)) {
-                r42Lock();
-                render();
+            if (r42Session !== session) return;
+            if (!r51ValidUser(d.user) || d.user.id !== session.user.id || d.user.role !== session.user.role) {
+                r42Lock(false); r42Status = r42Error('AUTH'); render(); return;
             }
-        }
-        catch (e) {
-            if (e.message === 'AUTH' && r42Session === session) {
-                r42Lock(false);
-                render();
+            session.user = d.user;
+            r60SyncIdentity();
+            if (caregiver && session.legacy) session.localUntil = Date.now() + R59_LEGACY_LEASE;
+            r59WriteCache(session);
+        } catch (e) {
+            if (r42Session === session && (e.message === 'AUTH' || expired)) {
+                r42Lock(false); r42Status = r42Error(e.message === 'AUTH' ? 'AUTH' : 'NETWORK'); render();
             }
-        }
-        finally {
-            r44Checking = false;
-        }
+        } finally { r44Checking = false; }
     });
 }
 setInterval(r44Check, 60000);
-document.addEventListener('visibilitychange', () => {
-    if (!document.hidden)
-        r44Check();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) r44Check(); });
+window.addEventListener('online', () => r44Check(true));
+// A sign-out on another tab also closes the locally restored session.
+window.addEventListener('storage', e => {
+    if (e.key === R51_SESSION_KEY && r59RememberDevice && r42Session && e.newValue !== r42Session.token) {
+        // Do not remove a newly selected account's storage from this old tab.
+        r42Session = null; r42Data = null; r42AdminUsers = []; r42Epoch++; r52Reset();
+        role = null; adult = false; screen = 'access'; state = fresh(); r42Mode = 'login'; r42Email = ''; r42Status = ''; resetSelection(); render();
+    }
 });
 window.mimundoNativeMessage = msg => toast(String(msg));
 window.mimundoBack = () => {
@@ -4373,7 +4445,7 @@ if (window.AndroidVoice && typeof window.AndroidVoice.startupReady === 'function
     window.AndroidVoice.startupReady();
 refreshNativeVoices();
 if (!window.AndroidVoice && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol))
-    navigator.serviceWorker.register('./sw.js?r=58').catch(() => { });
+    navigator.serviceWorker.register('./sw.js?r=60').catch(() => { });
 r14Init();
 function r25Unavailable(id, code) {
     if (!r25Active || r25Active.id !== id || r25Active.profile !== P().id || !r18Id.test(id) || !(r19Child() || r18Adult()))
@@ -4625,7 +4697,7 @@ r30Init();
         silence();
         document.body.classList.remove('r36-modal-open');
         dialog.innerHTML = '';
-        const next = returnFocus && returnFocus.matches('[data-r36-open]') && returnFocus.isConnected ? returnFocus : document.querySelector('.r44-auth-tabs [aria-pressed="true"]');
+        const next = returnFocus && returnFocus.matches('[data-r36-open]') && returnFocus.isConnected ? returnFocus : document.querySelector('.r59-auth input:not([type=checkbox]), .r59-auth button');
         if (next)
             next.focus();
     });
@@ -4816,11 +4888,10 @@ r30Init();
     });
     window.r50Sync = sync;
     setInterval(sync, 1000);
-    window.addEventListener('focus', () => { sync(); poll(true); });
+    window.addEventListener('focus', () => { sync(); });
     document.addEventListener('visibilitychange', () => {
         if (!document.hidden) {
             sync();
-            poll(true);
         }
     });
     sync();

@@ -1,13 +1,13 @@
-MI MUNDO TEA — R57 WEB / GITHUB PAGES
+MI MUNDO TEA — R58 WEB / GITHUB PAGES — CARPETA PLANA
 
-1. Descomprime este ZIP. Copia TODO su contenido a la raíz de la rama main de mimundotea.app (no subas el ZIP). Mantén la carpeta media/ completa y el archivo .nojekyll. No cambies nombres ni mayúsculas.
-2. Conserva index.html (portal informativo) y app.html (aplicación oficial) al mismo nivel. Incluye portal.css, styles.css (compatibilidad con documentos antiguos), app.css, scripts, imágenes y manifest.
-3. Settings > Pages > Deploy from a branch > main > / (root). No necesitas un flujo personalizado de Actions. Verifica que la publicación termine correctamente.
-4. Portal: https://caberni12.github.io/mimundotea.app/
-   Aplicación: https://caberni12.github.io/mimundotea.app/app.html?r=57
-5. Si estabas usando R54, recarga con Ctrl+F5 en el PC. En la PWA, cierra y vuelve a abrir; si aún aparece el estilo antiguo, usa una ventana privada para comprobar la versión nueva. No borres los datos del sitio, porque allí pueden estar los perfiles locales.
-6. No es necesario modificar Apps Script ni recompilar Android o Windows para esta corrección web. Las configuraciones de usuarios y YouTube se conservan.
+1. Descomprime el ZIP. TODOS los archivos están al mismo nivel. No hay carpetas internas.
+2. En el repositorio mimundotea.app, rama main, usa Add file > Upload files. Selecciona archivos sueltos de la carpeta descomprimida. Si el navegador limita el número de archivos, sube en tandas hasta incluirlos todos. Confirma cada tanda con Commit changes. No subas el ZIP.
+3. Mantén index.html, app.html, .nojekyll, archivos JS, CSS y todas las imágenes en la raíz. El archivo .nojekyll puede estar oculto: comprueba que exista en el repositorio.
+4. Las imágenes antes guardadas bajo media/ ahora son media-*.jpg/png/webp y pic-*.png en la raíz. No necesitas subir la antigua carpeta media/. Si ya está publicada, no es necesario eliminarla.
+5. Settings > Pages > Deploy from a branch > main > / (root). Espera a que finalice la publicación.
+6. Portal: https://caberni12.github.io/mimundotea.app/
+   App: https://caberni12.github.io/mimundotea.app/app.html?r=58
+7. Ctrl+F5 o una ventana privada para verificar la versión nueva. No borres los datos del sitio: pueden contener perfiles locales.
 
-R57: avatar visible en encabezado móvil y paneles adultos; cerebro y retratos de animación integrados en app.js. Mantener media/ para el resto de recursos.
-
-R57: logo original transparente integrado, tarjetas y rutinas adaptables, version y cache renovadas. No se borran perfiles ni se modifica la configuracion existente.
+R58 deriva de R57. Conserva los módulos, usuarios, configuración Apps Script, YouTube y la animación del asistente. El catálogo incluido de imágenes y pictogramas es local; la búsqueda ampliada de ARASAAC sigue requiriendo internet. Las imágenes incrustadas en el código y los pictogramas SVG se conservan.
+No incluye recompilación APK/EXE. No requiere cambios en Apps Script.

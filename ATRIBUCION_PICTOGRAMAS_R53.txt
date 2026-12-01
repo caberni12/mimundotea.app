@@ -1,0 +1,1 @@
+Tarjetas visuales R53: símbolos rasterizados a partir de Noto Color Emoji, Google y colaboradores. https://github.com/googlefonts/noto-emoji — gráficos Apache 2.0; fuente SIL OFL 1.1 (no distribuida). Los pictogramas de ARASAAC, cuando se habilita su biblioteca externa, son de Sergio Palao, Gobierno de Aragón, CC BY-NC-SA 4.0. https://arasaac.org/terms-of-use

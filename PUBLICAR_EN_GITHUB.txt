@@ -1,4 +1,4 @@
-MI MUNDO TEA R52 — GitHub Pages
+MI MUNDO TEA R54 — GitHub Pages
 1. Sube TODO el contenido de esta carpeta a la raíz de la rama main, no la carpeta contenedora ni el ZIP.
 2. Conserva .nojekyll y la carpeta media/ completa (176 recursos). Usa Git o GitHub Desktop; si subes por el navegador, hazlo en varios lotes conservando la carpeta media.
 3. Settings > Pages > Deploy from a branch > main > / (root). No hace falta un workflow personalizado de Actions.

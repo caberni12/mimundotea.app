@@ -545,3 +545,37 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{min-width:0;max-wid
 @media(max-width:350px){.r51-signed .top #guideAccess{display:none!important}.r51-signed .top .brand small{display:none}.r51-signed.home-mode .r18-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .r52-signature{text-align:center;margin:24px 0 8px;color:var(--muted);font-size:.75rem;line-height:1.5;overflow-wrap:break-word}
+
+/* R53: keep categories compact on small screens. */
+.r53-category{display:none}.r53-category[hidden]{display:none!important}.r53-category select{width:100%;min-width:0}.r53-chips{flex-wrap:wrap}@media(max-width:700px){.r53-category:not([hidden]){display:block;margin:8px 0 12px}.r53-chips{display:none!important}}
+
+/* R54: ancho intrínseco y filas adaptables. Evita que flex:1 comprima las palabras. */
+#main .actions,#main .chips,#main .r19-presets{min-width:0;max-width:100%;flex-wrap:wrap;align-items:center;gap:8px}
+#main .actions>button,#main .chips>button,#main .r19-presets>button{min-width:44px;max-width:100%;height:auto;min-height:44px;white-space:normal;word-break:normal;overflow-wrap:normal;writing-mode:horizontal-tb;line-height:1.3;flex:0 1 auto}
+#main .actions>button{flex:0 1 auto}
+#main .r54-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:9px;width:100%;align-items:stretch;margin:0}
+#main .r54-quick>button{width:100%;min-width:0;min-height:48px;padding:10px 8px;line-height:1.3;font-size:.94rem;overflow-wrap:normal;word-break:normal;text-align:center;align-self:stretch}
+#main .r54-quick>button[data-act="silence"]{grid-column:1/-1}
+#main .r54-quick>button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#main .r19-presets>button{flex:0 1 auto;min-width:0;white-space:normal}
+#main .r19-search-row{grid-template-columns:minmax(0,1fr) max-content;align-items:center;min-width:0}
+#main .r19-search-row>button{min-width:0;white-space:nowrap}
+#main .step{min-width:0;max-width:100%;flex-wrap:wrap}
+#main .step .steptext{flex:1 1 130px;min-width:0;overflow-wrap:break-word;word-break:normal}
+#main .step>button{flex:0 1 auto;min-width:44px;max-width:100%;white-space:normal;word-break:normal;overflow-wrap:normal}
+#main .listrow>button,#main .sectionhead>button{max-width:100%;min-height:44px;white-space:normal;word-break:normal;overflow-wrap:normal}
+#main .r18-video-card .actions>button{width:100%;min-width:0;flex:1 1 100%;white-space:normal;overflow-wrap:break-word}
+@media(max-width:700px){
+ #main .actions:not(.r54-quick)>button{flex:1 1 125px;min-width:0;padding:9px 10px;overflow-wrap:break-word;word-break:normal}
+ #main .r54-quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #main .r54-quick>button{padding:9px 6px;font-size:.9rem;min-height:48px;overflow-wrap:break-word}
+ .talk-mode #main .phrasepanel .actions{flex-wrap:wrap!important;gap:6px}
+ .talk-mode #main .phrasepanel .actions>button{flex:1 1 105px;min-width:0;white-space:normal;overflow-wrap:break-word;line-height:1.25}
+ .talk-mode #main .talk-scroll .chips:not([hidden]){flex-wrap:nowrap}
+ .talk-mode #main .talk-scroll .chips>button{flex:0 0 auto;white-space:nowrap}
+ #main .r19-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ #main .r19-presets>button{width:100%;padding:8px;min-height:44px;overflow-wrap:break-word}
+ #main .direct-status .actions{flex-basis:100%;width:100%}
+ #main .r19-offline audio{width:100%;max-width:100%;min-width:0}
+}
+@media(max-width:290px){#main .r54-quick,#main .r19-presets{grid-template-columns:minmax(0,1fr)}#main .r19-search-row{grid-template-columns:minmax(0,1fr)}#main .r54-quick>button[data-act="silence"]{grid-column:auto}}

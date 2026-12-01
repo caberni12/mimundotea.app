@@ -1,7 +1,9 @@
-MI MUNDO TEA R54 — GitHub Pages
-1. Sube TODO el contenido de esta carpeta a la raíz de la rama main, no la carpeta contenedora ni el ZIP.
-2. Conserva .nojekyll y la carpeta media/ completa (176 recursos). Usa Git o GitHub Desktop; si subes por el navegador, hazlo en varios lotes conservando la carpeta media.
-3. Settings > Pages > Deploy from a branch > main > / (root). No hace falta un workflow personalizado de Actions.
-4. La portada es index.html. La aplicación es app.html?r=52. Espera el despliegue de Pages y abre esa dirección. Si persiste una interfaz antigua, recarga con Ctrl+F5; si es PWA, ciérrala y vuelve a abrirla.
-5. No publiques el ZIP completo del proyecto. Se conserva la conexión existente de usuarios y YouTube. No se necesita modificar Apps Script si ya se encuentra desplegado R50-notifications.
-Los recursos de web se guardan en caché cuando se usan; la primera descarga de cada imagen requiere conexión. Android/Windows incluyen todos los recursos locales.
+MI MUNDO TEA — R55 WEB / GITHUB PAGES
+
+1. Descomprime este ZIP. Copia TODO su contenido a la raíz de la rama main de mimundotea.app (no subas el ZIP). Mantén la carpeta media/ completa y el archivo .nojekyll. No cambies nombres ni mayúsculas.
+2. Conserva index.html (portal informativo) y app.html (aplicación oficial) al mismo nivel. Incluye portal.css, styles.css (compatibilidad con documentos antiguos), app.css, scripts, imágenes y manifest.
+3. Settings > Pages > Deploy from a branch > main > / (root). No necesitas un flujo personalizado de Actions. Verifica que la publicación termine correctamente.
+4. Portal: https://caberni12.github.io/mimundotea.app/
+   Aplicación: https://caberni12.github.io/mimundotea.app/app.html?r=55
+5. Si estabas usando R54, recarga con Ctrl+F5 en el PC. En la PWA, cierra y vuelve a abrir; si aún aparece el estilo antiguo, usa una ventana privada para comprobar la versión nueva. No borres los datos del sitio, porque allí pueden estar los perfiles locales.
+6. No es necesario modificar Apps Script ni recompilar Android o Windows para esta corrección web. Las configuraciones de usuarios y YouTube se conservan.

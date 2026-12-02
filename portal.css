@@ -35,9 +35,3 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 @media(prefers-reduced-motion:reduce){.whatsapp-donacion{transition:none}.whatsapp-donacion:hover{transform:none}}
 
 .whatsapp-donacion{width:58px;height:58px;min-width:58px;padding:0 12px;gap:0;overflow:hidden;justify-content:flex-start;transition:width .25s ease,background .18s ease}.whatsapp-donacion .whatsapp-texto{display:block;white-space:nowrap;max-width:0;overflow:hidden;opacity:0;transition:opacity .18s,max-width .25s,margin .25s;margin-left:0}@media(hover:hover) and (pointer:fine){.whatsapp-donacion:hover,.whatsapp-donacion:focus-visible{width:225px}.whatsapp-donacion:hover .whatsapp-texto,.whatsapp-donacion:focus-visible .whatsapp-texto{max-width:165px;opacity:1;margin-left:9px}}@media(prefers-reduced-motion:reduce){.whatsapp-donacion,.whatsapp-donacion .whatsapp-texto{transition:none!important}}
-
-/* R68.1: circular loader on the action being submitted. */
-#accountPanel button.r681-portal-busy{position:relative;cursor:progress!important}
-#accountPanel button.r681-portal-busy::after{content:"";position:absolute;right:4px;top:4px;width:16px;height:16px;box-sizing:border-box;border:2px solid #c7e6e2;border-top-color:#087f8c;border-radius:50%;background:#fff;pointer-events:none;animation:r681-portal-spin .72s linear infinite}
-@keyframes r681-portal-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#accountPanel button.r681-portal-busy::after{animation:none;border-right-color:#087f8c}}

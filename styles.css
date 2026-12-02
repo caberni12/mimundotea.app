@@ -33,9 +33,3 @@
 body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 @media(max-width:680px){.whatsapp-donacion{right:12px;bottom:12px;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:58px;height:58px;padding:0;max-width:none}.whatsapp-donacion .whatsapp-texto{display:none}}
 @media(prefers-reduced-motion:reduce){.whatsapp-donacion{transition:none}.whatsapp-donacion:hover{transform:none}}
-
-/* R68.1: circular loader on the action being submitted. */
-#accountPanel button.r681-portal-busy{position:relative;cursor:progress!important}
-#accountPanel button.r681-portal-busy::after{content:"";position:absolute;right:4px;top:4px;width:16px;height:16px;box-sizing:border-box;border:2px solid #c7e6e2;border-top-color:#087f8c;border-radius:50%;background:#fff;pointer-events:none;animation:r681-portal-spin .72s linear infinite}
-@keyframes r681-portal-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#accountPanel button.r681-portal-busy::after{animation:none;border-right-color:#087f8c}}

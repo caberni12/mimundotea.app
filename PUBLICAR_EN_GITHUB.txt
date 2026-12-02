@@ -1,5 +1,3 @@
-MI MUNDO TEA R62 — WEB PLANA
-Descomprime el ZIP y sube todos sus archivos sueltos (incluido .nojekyll) a la raíz del repositorio. No hay subcarpetas. index.html es el portal oficial; app.html es la aplicación.
-Las imágenes y pictogramas incluidos se sirven por rutas relativas. El catálogo adicional ARASAAC consulta internet. El respaldo privado de fotos nuevas requiere autorización del cuidador y servidor R62; no se expone mediante enlaces públicos.
-Si modificas la URL de Apps Script, usa CONFIGURAR_CUENTAS.bat en el proyecto completo antes de publicar. La URL R61 existente se conserva si actualizas esa misma implementación.
-Ctrl+F5 después de publicar. Verifica carga de app, inicio de sesión y conectividad real.
+MI MUNDO TEA R64
+GitHub Pages: Settings > Pages > Deploy from a branch > main / (root). Subir todos los archivos sueltos de GITHUB_WEB, incluido .nojekyll. No se requiere GitHub Actions personalizado.
+Servidor: conservar el proyecto y base de datos. Código R64 en Code.gs, manifiesto appsscript.json. Ejecutar habilitarModuloProfesionalR64 desde el editor como propietario si no se ejecutó; NO ejecutar setup. La URL R64 ya está integrada. Probar con datos ficticios antes de uso clínico real.

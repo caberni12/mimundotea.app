@@ -1,3 +1,2 @@
-MI MUNDO TEA R66.1
-GitHub Pages: Settings > Pages > Deploy from a branch > main / (root). Subir todos los archivos sueltos, incluido .nojekyll. Sin carpetas ni Actions personalizado.
-Servidor R66 actualizado con la nueva URL. Si falta inicializar, ejecutar habilitarModulosR65 en el editor. NO ejecutar setup. Probar con cuentas y datos ficticios.
+MI MUNDO TEA R67.1
+Sube todos los archivos sueltos a main / root, incluida .nojekyll. La URL nueva del servidor R67 ya está integrada. Ejecuta habilitarModulosR65 en Apps Script si aún no lo hiciste. No ejecutar setup.

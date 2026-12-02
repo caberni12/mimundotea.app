@@ -1,13 +1,5 @@
-MI MUNDO TEA — R61 WEB / GITHUB PAGES — CARPETA PLANA
-
-1. Descomprime el ZIP. TODOS los archivos están al mismo nivel. No hay carpetas internas.
-2. En el repositorio mimundotea.app, rama main, usa Add file > Upload files. Selecciona archivos sueltos de la carpeta descomprimida. Si el navegador limita el número de archivos, sube en tandas hasta incluirlos todos. Confirma cada tanda con Commit changes. No subas el ZIP.
-3. Mantén index.html, app.html, .nojekyll, archivos JS, CSS y todas las imágenes en la raíz. El archivo .nojekyll puede estar oculto: comprueba que exista en el repositorio.
-4. Las imágenes antes guardadas bajo media/ ahora son media-*.jpg/png/webp y pic-*.png en la raíz. No necesitas subir la antigua carpeta media/. Si ya está publicada, no es necesario eliminarla.
-5. Settings > Pages > Deploy from a branch > main > / (root). Espera a que finalice la publicación.
-6. Portal: https://caberni12.github.io/mimundotea.app/
-   App: https://caberni12.github.io/mimundotea.app/app.html?r=61
-7. Ctrl+F5 o una ventana privada para verificar la versión nueva. No borres los datos del sitio: pueden contener perfiles locales.
-
-R61 deriva de R58. Añade acceso simplificado y restauración local temporal del cuidador. Conserva los módulos, usuarios, configuración Apps Script, YouTube y la animación del asistente. El catálogo incluido de imágenes y pictogramas es local; la búsqueda ampliada de ARASAAC sigue requiriendo internet. Las imágenes incrustadas en el código y los pictogramas SVG se conservan.
-No incluye recompilación APK/EXE. No requiere cambios en Apps Script.
+MI MUNDO TEA R62 — WEB PLANA
+Descomprime el ZIP y sube todos sus archivos sueltos (incluido .nojekyll) a la raíz del repositorio. No hay subcarpetas. index.html es el portal oficial; app.html es la aplicación.
+Las imágenes y pictogramas incluidos se sirven por rutas relativas. El catálogo adicional ARASAAC consulta internet. El respaldo privado de fotos nuevas requiere autorización del cuidador y servidor R62; no se expone mediante enlaces públicos.
+Si modificas la URL de Apps Script, usa CONFIGURAR_CUENTAS.bat en el proyecto completo antes de publicar. La URL R61 existente se conserva si actualizas esa misma implementación.
+Ctrl+F5 después de publicar. Verifica carga de app, inicio de sesión y conectividad real.

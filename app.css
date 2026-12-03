@@ -786,3 +786,12 @@ body.reduce button.r24-feedback::after{animation:none!important;border-top-color
 @media(max-width:759px){#modal.r684-call-view{width:calc(100vw - 16px);padding:8px;}#modal.r684-call-view #r65Call{padding:8px!important;}#modal.r684-call-view #r65Call .r65-actions button{min-height:42px;}#modal.r684-expanded #r65Call .r67-stage #r65Local{max-height:30%;}}
 /* Landscape phones and shallow desktop windows: enlarging must not shrink the video. */
 @media(max-height:500px) and (orientation:landscape){#modal.r684-expanded #r65Call .r67-stage{height:60vh;height:60dvh;min-height:120px;}}
+
+/* R70.3: accessible password visibility; no effect on form submission or loaders. */
+.r703-password{position:relative;display:block;width:100%;min-width:0;}
+.r703-password input,.r59-auth .r42-form .r703-password input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;min-height:48px;padding-inline-end:56px!important;}
+.r703-password button.r703-eye{position:absolute;inset-inline-end:3px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;padding:0!important;margin:0!important;border:0;border-radius:9px;background:transparent!important;box-shadow:none!important;color:var(--accent,#24685f)!important;cursor:pointer;line-height:1;}
+.r703-password button.r703-eye:hover{background:rgba(36,104,95,.10)!important;}
+.r703-password button.r703-eye:focus-visible{outline:2px solid currentColor;outline-offset:1px;}
+.r703-eye .r703-eye-slash{display:none;}.r703-eye[aria-pressed=true] .r703-eye-slash{display:block;}
+.r703-password input::-ms-reveal,.r703-password input::-ms-clear{display:none;}

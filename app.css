@@ -752,3 +752,37 @@ body.r44-locked #r27Contact:not([hidden]),body.r51-account-mode #r27Contact:not(
 
 /* R68 audio and screen sharing */
 #r65Call .r68-tools{border:1px solid #5f8d9b;border-radius:12px;padding:10px;background:#163e4b;color:#fff;min-width:0}#r65Call .r68-tools summary{cursor:pointer;color:#fff;font-weight:700;padding:5px;line-height:1.4}#r65Call .r68-control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:8px}#r65Call .r68-control-grid label,#r65Call .r68-control-grid p{grid-column:1/-1;color:#edf7fa;margin:0;overflow-wrap:anywhere}#r65Call .r68-control-grid p:empty{display:none}#r65Call .r68-control-grid select{width:100%;min-width:0;background:#fff;color:#15333c;padding:8px}#r65Call .r68-control-grid button{background:#24576a!important;border:1px solid #5f8d9b!important;color:white!important;min-height:42px;min-width:0;padding:8px!important;white-space:normal!important;overflow-wrap:anywhere;font-size:.8rem!important}#r65Call .r68-control-grid button:disabled{opacity:.55}#r65Call #r67-audio[aria-pressed=true],#r65Call #r68MuteAll[aria-pressed=true]{background:#9a4a38!important}#r66Dock .r68-control-grid{grid-template-columns:1fr!important}#r66Dock .r68-tools{padding:5px!important}#r66Dock .r68-tools summary{font-size:.75rem}#r66Dock #r65Call .r65-actions button:nth-last-child(2){display:none!important}#r65Call #r68RemoteAudio{display:none!important}
+
+/* R68.1: circular action indicator, no layout shifts and no input interception. */
+button.r24-feedback::after{width:16px!important;height:16px!important;top:3px;right:3px;box-sizing:border-box;border-radius:50%;border:2px solid #c7e6e2;border-top-color:#087f8c;background:#fff;box-shadow:0 0 0 1px #fff;pointer-events:none!important;animation:r681-circle .72s linear infinite}
+button.r24-loading{cursor:progress!important}button.r24-loading::after{border-right-color:#087f8c}
+@keyframes r681-circle{to{transform:rotate(360deg)}}
+body.reduce button.r24-feedback::after{animation:none!important;border-top-color:#087f8c}
+@media(prefers-reduced-motion:reduce){button.r24-feedback::after{animation:none!important;border-top-color:#087f8c}}
+
+/* R68.4 — responsive teleconsultation. Only the active-call dialog is enlarged. */
+#r65Call .r684-view-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0}
+#r65Call .r684-view-tools #r65CallStatus{flex:1 1 120px;margin:0}
+#r65Call #r684Expand{flex:0 1 auto;background:#24576a!important;color:#fff!important;border:1px solid #7cb2c3!important;border-radius:10px;min-height:40px;padding:8px 12px!important;font-size:.85rem!important;white-space:normal!important;line-height:1.25;box-shadow:none!important;transform:none!important}
+#r65Call #r684Expand[aria-pressed=true]{background:#087f8c!important}
+#modal.r684-call-view{box-sizing:border-box;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain}
+#modal.r684-call-view #modalBody,#modal.r684-call-view #r65Chat,#modal.r684-call-view .r65-thread{min-width:0;box-sizing:border-box}
+@media(min-width:760px){
+ #modal.r684-call-view{width:min(1400px,calc(100vw - 32px));max-width:calc(100vw - 32px);padding:16px;}
+ #modal.r684-call-view #r65Call .r67-stage{aspect-ratio:auto;height:clamp(180px,52vh,650px);height:clamp(180px,52dvh,650px);max-height:none;min-height:0;}
+ #modal.r684-call-view #r65Call .r65-actions{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));}
+ #modal.r684-call-view #r65Call .r68-control-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));}
+ #modal.r684-call-view #r65Call .r67-stage #r65Local{width:22%;max-width:240px;max-height:32%;}
+}
+#modal.r684-call-view.r684-expanded{width:calc(100vw - 16px);max-width:none;height:calc(100vh - 16px);height:calc(100dvh - 16px);padding:10px;border-radius:14px;}
+#modal.r684-expanded #r65Contact,#modal.r684-expanded #r65Messages,#modal.r684-expanded #r65Older,#modal.r684-expanded #r65Form{display:none!important;}
+#modal.r684-expanded #r65Call{margin:0;}
+#modal.r684-expanded #r65Call .r67-stage{aspect-ratio:auto;height:calc(100vh - 310px);height:calc(100dvh - 310px);min-height:120px;max-height:none;}
+@media(min-width:760px){#modal.r684-expanded #r65Call .r67-stage{height:calc(100vh - 240px);height:calc(100dvh - 240px);min-height:160px;}}
+#modal.r684-call-view .r67-stage #r65Remote{height:100%;width:100%;max-height:none;object-fit:contain;}
+#r66Dock #r65Call .r684-view-tools{gap:4px;}
+#r66Dock #r684Expand{min-height:32px;font-size:.72rem!important;padding:5px 7px!important;}
+#r66Dock .r66-dock-tools button{white-space:normal;}
+@media(max-width:759px){#modal.r684-call-view{width:calc(100vw - 16px);padding:8px;}#modal.r684-call-view #r65Call{padding:8px!important;}#modal.r684-call-view #r65Call .r65-actions button{min-height:42px;}#modal.r684-expanded #r65Call .r67-stage #r65Local{max-height:30%;}}
+/* Landscape phones and shallow desktop windows: enlarging must not shrink the video. */
+@media(max-height:500px) and (orientation:landscape){#modal.r684-expanded #r65Call .r67-stage{height:60vh;height:60dvh;min-height:120px;}}

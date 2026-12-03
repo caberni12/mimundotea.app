@@ -932,3 +932,21 @@ body.r66-call-active #main,body.r705-board-docked #main{padding-bottom:var(--r70
 #r66Dock.r707-mini .r66-dock-tools,#r66Dock.r707-mini #r65Chat{display:none!important}
 #r66Dock.r707-mini #r707DockGrip{font-size:.78rem}
 @media(max-width:600px){#r66Dock:not(.r707-mini){width:min(270px,calc(100vw - 12px));max-height:44vh}#r66Dock .r66-dock-tools button{flex:1 1 105px;min-width:0}}
+
+#r708DockMic{min-width:42px;min-height:40px;flex:0 0 auto;padding:5px!important;touch-action:manipulation}#r708DockMic[aria-pressed=true]{background:#96313c!important;color:#fff!important}#r708Support:not([hidden]){display:grid;gap:8px}#r708Support button{min-height:44px;white-space:normal}
+
+#r66Dock.r707-mini{width:min(244px,calc(100vw - 12px))}#r708DockMic{min-height:44px}
+
+/* R70.9: icon-only call controls, with accessible names and touch-sized targets. */
+#r65Call.r704-call .r704-toolbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px;min-width:0}
+#r65Call.r704-call :is(.r704-toolbar button,#r684Expand),#r66Dock .r66-dock-tools button,#r66Dock #r708DockMic{position:relative;display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;height:44px;box-sizing:border-box;padding:0!important;gap:0!important;overflow:hidden;touch-action:manipulation;line-height:1!important;flex:none}
+#r65Call.r704-call .r704-toolbar button svg,#r65Call.r704-call #r684Expand svg,#r66Dock .r66-dock-tools svg,#r66Dock #r708DockMic svg{width:22px;height:22px;flex:0 0 22px;pointer-events:none}
+#r65Call.r704-call :is(.r704-toolbar,#r684Expand) .r704-action-label,#r66Dock .r66-dock-tools .r704-action-label{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#r66Dock .r66-dock-tools{display:grid;grid-template-columns:repeat(2,minmax(44px,1fr));gap:6px}
+#r66Dock #r65Call.r704-call .r704-toolbar{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}
+#r65Call.r704-call .r704-toolbar button[hidden],#r65Call.r704-call #r684Expand[hidden]{display:none!important}
+#r65Call.r704-call #r704Hang{background:#a72839!important;border-color:#f0a2ac!important}
+#r65Call.r704-call .r704-toolbar button:focus-visible,#r66Dock button:focus-visible{outline:2px solid #f5c85b!important;outline-offset:2px}
+#r65Call.r704-call .r704-call-summary{min-width:0;overflow-wrap:anywhere}
+#r65Call.r704-call .r704-panel button,#r65Call.r704-call #r705ShareChoices button,#r705BoardShare{font-size:.83rem!important;line-height:1.2!important;white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%}
+@media(max-width:640px){#r65Call.r704-call .r704-call-summary strong{font-size:1rem!important}#r65Call.r704-call .r704-call-summary p{font-size:.78rem!important}#r704Clock{font-size:.82rem!important}#r66Dock #r707DockGrip{font-size:.76rem!important;overflow-wrap:anywhere}}

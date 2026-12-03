@@ -883,3 +883,39 @@ body.reduce button.r24-feedback::after{animation:none!important;border-top-color
   #r704Stage,#modal.r684-expanded #r704Stage{grid-auto-rows:clamp(180px,60dvh,315px)}
 }
 @media (prefers-reduced-motion:reduce){#r704Progress>span{transition:none}}
+
+/* R70.5 · Explicit capture states. Keep every visible action readable. */
+body.r66-call-active #main,body.r705-board-docked #main{padding-bottom:var(--r705-dock-space,245px)!important}
+#r705ShareChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));width:100%;gap:8px;min-width:0}
+#r65Call.r704-call #r705ShareChoices button,#r65Call.r704-call #r705StopScreen{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:0;padding:8px 12px!important;border:1px solid #84b2bd!important;border-radius:10px!important;background:#23586b!important;color:#fff!important;box-shadow:none!important;transform:none!important;white-space:normal;line-height:1.25;font-weight:750}
+#r65Call.r704-call #r705ShareChoices button:hover{background:#2d6c80!important}
+#r65Call.r704-call #r705StopScreen{background:#a72839!important;border-color:#f0a2ac!important}
+#r65Call.r704-call #r704ShareToggle.r705-share-active{border-color:#a0dbce!important;background:#145c57!important}
+#r705ScreenLive{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;justify-content:space-between;min-width:0;padding:9px 12px;border:1px solid #72aeb0;border-radius:12px;background:#143f43;color:#ecfff9}
+#r705ScreenLive strong{line-height:1.25;overflow-wrap:anywhere}
+#r705ScreenLive strong::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:7px;border-radius:50%;background:#75e1b3;vertical-align:middle}
+.r705-screen-tile .r704-media-caption{border:1px solid #8bc9bc}
+#r705BoardBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px;padding:6px 10px;margin:0 0 7px;border:1px solid #a3c7c0;border-radius:11px;background:#e4f2ed;color:#1b493e}
+#r705BoardBar p{font-size:.84rem;line-height:1.2;font-weight:700;margin:0;overflow-wrap:anywhere}
+#r705BoardShare{min-height:44px;line-height:1.2;white-space:normal;background:#145d54!important;color:#fff!important;border-color:#0d514a!important}
+#r705BoardShare[aria-pressed=true]{background:#a72839!important;border-color:#882535!important}
+#r705SharedBoards{display:grid;gap:8px;min-width:0}
+#r705SharedBoards details{min-width:0;border:1px solid #7ab0b9;border-radius:12px;padding:8px;background:#143f4b}
+#r705SharedBoards summary{cursor:pointer;color:#edfffd;font-weight:750;padding:5px 3px;overflow-wrap:anywhere;line-height:1.25}
+.r705-received-phrase{margin:7px 0!important;padding:8px;font-weight:700;color:#173b38;background:#e5f6ef;border-radius:8px;overflow-wrap:anywhere}
+.r705-received-grid{display:grid;grid-template-columns:repeat(var(--r705-cols,3),minmax(0,1fr));gap:6px;min-width:0;max-width:780px;margin-inline:auto}
+.r705-received-tile{display:grid;place-content:center;justify-items:center;gap:4px;box-sizing:border-box;min-width:0;min-height:54px;padding:5px 3px;line-height:1.1;text-align:center;overflow-wrap:anywhere;font-size:.84rem;font-weight:700;background:#f3f8f8;color:#123738;border-radius:8px}
+.r705-received-empty{background:#143f4b;border:1px dashed #4f7f85}
+.r705-received-tile img{width:clamp(23px,5vw,52px);height:clamp(23px,5vw,52px);max-width:100%;object-fit:contain}
+.r705-board-symbol{font-size:clamp(1.1rem,4vw,2rem)}
+.r705-board-docked #r66Dock{max-height:min(47dvh,440px);overflow:auto}
+.r705-board-docked #r66Dock.compact #r65Call.r704-call{overflow:visible;max-height:none}
+.r705-board-docked #r66Dock.compact :is(.r704-indicators,#r684Expand,#r704People,#r704Share,.r68-tools,#r67MediaNote){display:none!important}
+.r705-board-docked #r66Dock.compact .r704-toolbar button:not(#r67-audio):not(#r704Hang){display:none!important}
+#r705CallBack,#r705DockVideos{min-height:40px!important;white-space:normal}
+@media(max-width:520px){
+  #r705ShareChoices{grid-template-columns:minmax(0,1fr)}
+  #r705BoardBar{padding:5px 7px}
+  .r705-received-grid{gap:4px}.r705-received-tile{font-size:.74rem}
+  #r705ScreenLive{padding:8px}
+}

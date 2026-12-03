@@ -1,2 +1,11 @@
-MI MUNDO TEA R67.1
-Sube todos los archivos sueltos a main / root, incluida .nojekyll. La URL nueva del servidor R67 ya está integrada. Ejecuta habilitarModulosR65 en Apps Script si aún no lo hiciste. No ejecutar setup.
+MI MUNDO TEA R70.4 — ARCHIVOS PLANOS PARA GITHUB PAGES
+
+Sube el contenido de esta carpeta al mismo origen de publicación de GitHub
+Pages que usabas con R70.3. Incluye .nojekyll. index.html es la web oficial
+y app.html abre la aplicación. No subas el ZIP como un solo archivo.
+
+Para habilitar invitaciones, despliega primero la Edge Function mimundotea
+R70.4 entregada por separado o en el proyecto completo. Conserva la base,
+las cuentas y la configuración de correo existentes. No publiques el SQL
+privado ni secretos. Las llamadas 1 a 1 siguen disponibles en el servidor
+anterior; la participación de un tercero requiere R70.4 en los tres equipos.

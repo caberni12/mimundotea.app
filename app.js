@@ -4536,8 +4536,6 @@ r51InstallGear();
 r42Install();
 save();
 render();
-if (window.AndroidVoice && typeof window.AndroidVoice.startupReady === 'function')
-    window.AndroidVoice.startupReady();
 refreshNativeVoices();
 if (!window.AndroidVoice && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol))
     navigator.serviceWorker.register('./sw.js?r=68.1').catch(() => { });
@@ -4740,8 +4738,7 @@ let r681Track;
     r65Download = track(r65Download);
     r67RingAction = track(r67RingAction);
     r67RetryMedia = track(r67RetryMedia);
-    r68Share = track(r68Share);
-    r68StopShare = track(r68StopShare);
+    // R70.6: screen actions are tracked by r65Btn; removed obsolete R68 references.
 })();
 // R25: music search feedback is independent from global click/submit effects.
 const r25MusicStates = new WeakMap();
@@ -6264,3 +6261,6 @@ function r705StopMedia(a){
 
 R26_MANUAL.push(['27 · Micrófono, tablero y pantalla','Silencia o activa tu propio micrófono desde la barra de llamada. Nadie más puede cambiarlo. Pulsa Tablero infantil para abrir tu tablero vinculado y mantener la llamada en una franja flotante. Solo se envía si eliges Compartir tablero, y no se envían fotos privadas. Usa Compartir → Compartir pantalla o ventana desde Windows o un navegador de escritorio compatible, selecciona la ventana y usa Detener pantalla al terminar. La captura de pantalla completa no está disponible en la aplicación Android; sí puede abrir y recibir el tablero compartido.']);
 R30_MANUAL_EN.push(['27 · Microphone, board and screen','Mute or unmute your own microphone in the call toolbar. Nobody else can change it. Open the linked child board with Child board; the call stays in a floating strip. Only Share board sends it; private photos are not sent. On Windows or a compatible desktop browser choose Share → Share screen or window, select the window and choose Stop screen when done. Full device capture is not available in the Android app; board sharing works independently.']);
+
+;
+if (window.AndroidVoice && typeof window.AndroidVoice.startupReady === 'function') window.AndroidVoice.startupReady();

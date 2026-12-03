@@ -919,3 +919,16 @@ body.r66-call-active #main,body.r705-board-docked #main{padding-bottom:var(--r70
   .r705-received-grid{gap:4px}.r705-received-tile{font-size:.74rem}
   #r705ScreenLive{padding:8px}
 }
+
+/* R70.7: draggable, collapsible teleassistance, independent of media. */
+#r66Dock{box-sizing:border-box;overscroll-behavior:contain;max-width:calc(100vw - 12px)}
+#r66Dock .r707-dock-head{display:flex;align-items:center;gap:5px;margin-bottom:5px;position:sticky;top:0;background:var(--panel,#fff);z-index:2;border-radius:10px}
+#r707DockGrip{display:flex;align-items:center;gap:6px;flex:1;min-width:0;min-height:44px;padding:3px 5px;font-size:.82rem;font-weight:750;line-height:1.15;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:var(--ink,#163b42)}
+#r707DockGrip:active{cursor:grabbing}#r707DockGrip:focus-visible{outline:2px solid #167d8d;outline-offset:-2px;border-radius:8px}
+.r707-grip-icon{font-size:1.5rem;line-height:1;color:#167d8d;flex:none}
+#r66Dock #r707DockMini{display:grid;place-items:center;flex:0 0 44px;min-width:44px;min-height:44px;padding:0!important;font-size:1.3rem;line-height:1;box-shadow:none;transform:none!important}
+#r66Dock.r707-mini{width:min(205px,calc(100vw - 12px));padding:3px 5px;overflow:hidden;border-radius:12px;max-height:none}
+#r66Dock.r707-mini .r707-dock-head{margin:0}
+#r66Dock.r707-mini .r66-dock-tools,#r66Dock.r707-mini #r65Chat{display:none!important}
+#r66Dock.r707-mini #r707DockGrip{font-size:.78rem}
+@media(max-width:600px){#r66Dock:not(.r707-mini){width:min(270px,calc(100vw - 12px));max-height:44vh}#r66Dock .r66-dock-tools button{flex:1 1 105px;min-width:0}}

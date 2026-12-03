@@ -4738,7 +4738,7 @@ let r681Track;
     r65Download = track(r65Download);
     r67RingAction = track(r67RingAction);
     r67RetryMedia = track(r67RetryMedia);
-    // R70.6: screen actions are tracked by r65Btn; removed obsolete R68 references.
+    // R70.7: screen actions are tracked by r65Btn; removed obsolete R68 references.
 })();
 // R25: music search feedback is independent from global click/submit effects.
 const r25MusicStates = new WeakMap();
@@ -5572,8 +5572,9 @@ function r704Elapsed(n) {
 }
 function r704Clock(a) {
   const t=$('#r704Clock');if(!t)return;
-  t.textContent=r704Elapsed(Date.now()-(a.connectedAt||a.uiStarted));
-  t.title=a.connectedAt?r65T('Duración de la llamada','Call duration'):r65T('Tiempo de espera','Time waiting');
+  const elapsed=r704Elapsed(Date.now()-(a.connectedAt||a.uiStarted));
+  const title=a.connectedAt?r65T('Duración de la llamada','Call duration'):r65T('Tiempo de espera','Time waiting');
+  if(t.textContent!==elapsed)t.textContent=elapsed;if(t.title!==title)t.title=title;
 }
 function r704Phase(a,phase) {
   const states={prepare:15,ringing:33,connecting:65,recover:80,connected:100};
@@ -5859,6 +5860,68 @@ async function r705OpenBoard(c){
   if(!id){r705BoardUnavailable();return false;}
   return r705DockCall(c,id);
 }
+// R70.7: a local floating window. Moving or collapsing never changes the call.
+function r707DockControls(c,dock,tools,chat,initialMini){
+  const t=r65T,head=document.createElement('div');head.className='r707-dock-head';
+  const grip=document.createElement('div');grip.id='r707DockGrip';grip.tabIndex=0;
+  grip.setAttribute('role','group');grip.setAttribute('aria-label',t('Mover llamada: arrastra o usa las flechas','Move call: drag or use arrow keys'));
+  const title=document.createElement('span');title.textContent=t('Llamada activa','Active call');
+  const handle=document.createElement('span');handle.className='r707-grip-icon';handle.textContent='⠿';handle.setAttribute('aria-hidden','true');
+  grip.append(handle,title);
+  const mini=document.createElement('button');mini.id='r707DockMini';mini.type='button';mini.className='outline';
+  mini.setAttribute('aria-controls','r65Chat');
+  head.append(grip,mini);dock.prepend(head);
+  let pos=null,drag=null,frame=0,resizeFrame=0,lastSpace='',closed=false;
+  const bounds=()=>({w:document.documentElement.clientWidth||window.innerWidth,h:window.innerHeight||document.documentElement.clientHeight,bottom:window.innerWidth<=600?66:12});
+  const clamp=(x,y,w,h)=>{const b=bounds();return {x:Math.max(6,Math.min(x,Math.max(6,b.w-w-6))),y:Math.max(6,Math.min(y,Math.max(6,b.h-b.bottom-h-6)))};};
+  const place=(x,y,w,h)=>{pos=clamp(x,y,w,h);dock.style.left=pos.x+'px';dock.style.top=pos.y+'px';dock.style.right='auto';dock.style.bottom='auto';};
+  const layout=()=>{
+    if(closed||!dock.isConnected||drag)return;
+    const rect=dock.getBoundingClientRect();
+    if(pos)place(pos.x,pos.y,rect.width,rect.height);
+    const space=Math.ceil(rect.height+bounds().bottom+14)+'px';
+    if(space!==lastSpace){lastSpace=space;document.body.style.setProperty('--r705-dock-space',space);}
+  };
+  const queueLayout=()=>{if(!resizeFrame&&!closed)resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;layout();});};
+  const setMini=on=>{
+    dock.classList.toggle('r707-mini',on);mini.textContent=on?'▣':'−';
+    const label=on?t('Restaurar llamada','Restore call'):t('Minimizar llamada','Minimize call');
+    mini.title=label;mini.setAttribute('aria-label',label);mini.setAttribute('aria-expanded',String(!on));
+    queueLayout();
+  };
+  mini.addEventListener('click',()=>setMini(!dock.classList.contains('r707-mini')));
+  const start=(x,y)=>{const r=dock.getBoundingClientRect();drag={x,y,left:r.left,top:r.top,w:r.width,h:r.height,nextX:r.left,nextY:r.top,moved:false};};
+  const move=(x,y)=>{
+    if(!drag)return;
+    const dx=x-drag.x,dy=y-drag.y;
+    if(!drag.moved&&Math.abs(dx)+Math.abs(dy)<5)return;
+    drag.moved=true;drag.nextX=drag.left+dx;drag.nextY=drag.top+dy;
+    if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(drag&&drag.moved)place(drag.nextX,drag.nextY,drag.w,drag.h);});
+  };
+  const finish=()=>{if(!drag)return;if(frame){cancelAnimationFrame(frame);frame=0;}if(drag.moved)place(drag.nextX,drag.nextY,drag.w,drag.h);drag=null;queueLayout();};
+  const listeners=[];
+  const listen=(target,type,fn,opts)=>{target.addEventListener(type,fn,opts);listeners.push(()=>target.removeEventListener(type,fn,opts));};
+  if(window.PointerEvent){
+    let pointer=null;
+    listen(grip,'pointerdown',e=>{if(pointer!==null||e.button!==0||e.isPrimary===false)return;pointer=e.pointerId;start(e.clientX,e.clientY);try{grip.setPointerCapture(pointer);}catch(_){};});
+    listen(window,'pointermove',e=>{if(e.pointerId===pointer){move(e.clientX,e.clientY);if(e.cancelable)e.preventDefault();}},{passive:false});
+    const end=e=>{if(e.pointerId!==pointer)return;pointer=null;finish();};
+    listen(window,'pointerup',end);listen(window,'pointercancel',end);listen(grip,'lostpointercapture',end);
+  }else{
+    let touch=null,mouse=false;
+    listen(grip,'touchstart',e=>{if(touch!==null||!e.changedTouches.length)return;const p=e.changedTouches[0];touch=p.identifier;start(p.clientX,p.clientY);e.preventDefault();},{passive:false});
+    listen(window,'touchmove',e=>{const p=Array.from(e.changedTouches).find(v=>v.identifier===touch);if(p){move(p.clientX,p.clientY);e.preventDefault();}},{passive:false});
+    const end=e=>{if(Array.from(e.changedTouches).some(v=>v.identifier===touch)){touch=null;finish();}};
+    listen(window,'touchend',end);listen(window,'touchcancel',end);
+    listen(grip,'mousedown',e=>{if(e.button!==0||touch!==null)return;mouse=true;start(e.clientX,e.clientY);e.preventDefault();});
+    listen(window,'mousemove',e=>{if(mouse)move(e.clientX,e.clientY);});listen(window,'mouseup',()=>{if(mouse){mouse=false;finish();}});
+  }
+  listen(grip,'keydown',e=>{const delta={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(!delta)return;e.preventDefault();const r=dock.getBoundingClientRect();place(r.left+delta[0],r.top+delta[1],r.width,r.height);queueLayout();});
+  listen(window,'resize',queueLayout);if(window.visualViewport)listen(window.visualViewport,'resize',queueLayout);
+  if(typeof ResizeObserver==='function'){c.dockResize=new ResizeObserver(queueLayout);c.dockResize.observe(dock);}
+  c.dockCleanup=()=>{closed=true;listeners.forEach(fn=>fn());if(frame)cancelAnimationFrame(frame);if(resizeFrame)cancelAnimationFrame(resizeFrame);};
+  setMini(initialMini);queueLayout();
+}
 function r705DockCall(c,boardId=null){
   const a=c.call;if(!a||!r65Live(c)||a.groupGuest)return false;
   const t=r65T;
@@ -5874,14 +5937,7 @@ function r705DockCall(c,boardId=null){
     });videos.id='r705DockVideos';videos.setAttribute('aria-expanded','false');
     tools.append(back,videos);dock.classList.add('compact');dock.append(tools,$('#r65Chat'));document.body.append(dock);
     c.docked=true;
-    if(typeof ResizeObserver==='function'){
-      c.dockResize=new ResizeObserver(()=>{
-        if(!c.docked||!dock.isConnected)return;
-        const bottom=parseFloat(getComputedStyle(dock).bottom)||0;
-        document.body.style.setProperty('--r705-dock-space',Math.ceil(dock.getBoundingClientRect().height+bottom+14)+'px');
-      });
-      c.dockResize.observe(dock);
-    }
+    r707DockControls(c,dock,tools,$('#r65Chat'),!!boardId);
     r684ResetView();r684SetView(c,a,a.expandedView);$('#modal').close();
   }
   if(boardId){
@@ -5923,7 +5979,7 @@ function r705ReturnCall(c){
   if(rerender)render();
   r705BoardView(c);r684SetView(c,a,a.expandedView);r705RemoteBoards(c,a);
 }
-function r705ClearDockLayout(c){c.dockResize?.disconnect();c.dockResize=null;document.body.style.removeProperty('--r705-dock-space');}
+function r705ClearDockLayout(c){c.dockCleanup?.();c.dockCleanup=null;c.dockResize?.disconnect();c.dockResize=null;document.body.style.removeProperty('--r705-dock-space');}
 function r705ReleaseDock(c){
   r705ClearDockLayout(c);
   $('#r66Dock')?.remove();$('#r705BoardBar')?.remove();

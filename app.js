@@ -1507,7 +1507,7 @@ function r59WriteCache(session) {
 
 let r51Restoring = false;
 let r52AccountPage='home', r52AdultPage='home', r52UsersReady=false, r52LinksReady=false, r52PageLoading=false, r52PageError='', r52LoadSerial=0;
-function r52Reset(){r52AccountPage='home';r52AdultPage='home';r52UsersReady=false;r52LinksReady=false;r52PageLoading=false;r52PageError='';r52LoadSerial++;}
+function r52Reset(){r715EditId='';r52AccountPage='home';r52AdultPage='home';r52UsersReady=false;r52LinksReady=false;r52PageLoading=false;r52PageError='';r52LoadSerial++;}
 function r52NeedsData(){return r42Session && r42Session.user && screen==='access' && ((['users','messages'].includes(r52AccountPage)&&!r52UsersReady)||(r52AccountPage==='links'&&!r52LinksReady));}
 function r52FetchPage(force=false){
  const session=r42Session, page=r52AccountPage;
@@ -1522,15 +1522,16 @@ function r52OpenPage(page){
  const u=r42Session.user;if(['users','messages'].includes(page)&&!r714Admin(u))return;
  r52LoadSerial++;r52PageLoading=false;r52PageError='';r52AccountPage=page;
  if(role!==null){silence();save();role=null;adult=false;screen='access';resetSelection();}
- render();window.scrollTo(0,0);r52FetchPage();
+ if(page==='users')r52UsersReady=false;render();window.scrollTo(0,0);r52FetchPage();
 }
 function r52Card(label,desc,icon,attrs){return `<button type="button" class="r52-card" ${attrs}><span class="r52-icon" aria-hidden="true">${icon}</span><span class="r52-card-copy"><strong>${label}</strong><small>${desc}</small></span><span class="r52-chevron" aria-hidden="true">›</span></button>`;}
 function r52PageHeader(title,back='account'){return `<div class="r52-page-head"><button type="button" class="outline r52-back" ${back==='adult'?'data-r52-adult="home"':'data-r52-page="home"'}>‹ ${r42T('Inicio','Home')}</button><h1>${title}</h1></div>`;}
 
+let r715EditId = "";
 let r42Session = null, r42Data = null, r42Mode = 'login', r42Email = '', r42Status = '', r42Busy = false, r42AdminUsers = [], r42Epoch = 0;
 function r42T(es, en) { return r30Lang === 'en' ? en : es; }
 function r42Url() { return R42_ENDPOINT; }
-function r42Error(code) { return ({ AUTH: r42T('Sesión vencida. Ingresa nuevamente.', 'Session expired. Sign in again.'), LOGIN: r42T('Credenciales incorrectas o correo sin verificar.', 'Wrong credentials or unverified email.'), EXISTS: r42T('Ya existe este registro.', 'This record already exists.'), CODE: r42T('Código incorrecto, vencido o agotado.', 'Invalid, expired or exhausted code.'), RATE: r42T('Demasiados intentos. Intenta más tarde.', 'Too many attempts. Try later.'), CAREGIVER:r42T('El cuidador debe tener una cuenta activa y verificada.','The caregiver needs an active, verified account.'), PRO: r42T('El profesional debe tener una cuenta activa y verificada.', 'The professional needs an active, verified account.'), MAIL_SETUP: r42T('El servicio de correo aún no está configurado.', 'Email service is not configured.'), MAIL_SEND: r42T('No se pudo enviar el código. Si creaste una cuenta, utiliza Activar cuenta y reenviar código.', 'Could not send the code. If you registered, use Activate account and resend code.'), MAIL_QUOTA: r42T('Cuota de correo agotada.', 'Email quota exhausted.'), FORBIDDEN: r42T('Acceso no autorizado.', 'Access denied.'), SETUP: r42T('Servidor sin configurar.', 'Server not configured.'), NETWORK: r42T('No se pudo conectar. Si abres el HTML local, usa INICIAR_WEB.bat.', 'Could not connect. For local HTML, use INICIAR_WEB.bat.'), UPSTREAM: r42T('Supabase no respondió. Comprueba el servidor y tu conexión.', 'Supabase did not respond. Check the server and connection.'), DEPLOY: r42T('Supabase devolvió una respuesta no válida. Comprueba la función mimundotea.', 'Supabase returned an invalid response. Check the mimundotea function.'), TIMEOUT: r42T('El servidor tardó demasiado. Comprueba su estado antes de reenviar.', 'The server took too long. Check its status before resending.'), PASSWORD: r42T('Contraseña de 12 a 128 caracteres.', 'Password must contain 12 to 128 characters.'), CRYPTO: r42T('Se requiere un navegador seguro y actualizado.', 'A current, secure browser is required.') })[code] || r42T('No se pudo completar la operación. Revisa los datos y el servidor.', 'Could not complete the operation. Check data and server.'); }
+function r42Error(code) { return ({ ADMIN_VERSION:r42T('El servidor no devuelve los campos de permisos de R70.14. Actualiza la Edge Function mimundotea existente (sin ejecutar SQL) y vuelve a ingresar.','The server does not return R70.14 permission fields. Update the existing mimundotea Edge Function (no SQL) and sign in again.'), ADMIN_NOT_SAVED:r42T('El servidor respondió, pero los cambios no coinciden con los datos guardados. Revisa la Edge Function y los valores actuales.','The server replied, but saved values do not match. Check the Edge Function and current values.'), ADMIN_UNCONFIRMED:r42T('No se pudo verificar el guardado. Actualiza la lista antes de volver a guardar.','Could not verify the save. Refresh the list before saving again.'), AUTH: r42T('Sesión vencida. Ingresa nuevamente.', 'Session expired. Sign in again.'), LOGIN: r42T('Credenciales incorrectas o correo sin verificar.', 'Wrong credentials or unverified email.'), EXISTS: r42T('Ya existe este registro.', 'This record already exists.'), CODE: r42T('Código incorrecto, vencido o agotado.', 'Invalid, expired or exhausted code.'), RATE: r42T('Demasiados intentos. Intenta más tarde.', 'Too many attempts. Try later.'), CAREGIVER:r42T('El cuidador debe tener una cuenta activa y verificada.','The caregiver needs an active, verified account.'), PRO: r42T('El profesional debe tener una cuenta activa y verificada.', 'The professional needs an active, verified account.'), MAIL_SETUP: r42T('El servicio de correo aún no está configurado.', 'Email service is not configured.'), MAIL_SEND: r42T('No se pudo enviar el código. Si creaste una cuenta, utiliza Activar cuenta y reenviar código.', 'Could not send the code. If you registered, use Activate account and resend code.'), MAIL_QUOTA: r42T('Cuota de correo agotada.', 'Email quota exhausted.'), FORBIDDEN: r42T('Acceso no autorizado.', 'Access denied.'), SETUP: r42T('Servidor sin configurar.', 'Server not configured.'), NETWORK: r42T('No se pudo conectar. Si abres el HTML local, usa INICIAR_WEB.bat.', 'Could not connect. For local HTML, use INICIAR_WEB.bat.'), UPSTREAM: r42T('Supabase no respondió. Comprueba el servidor y tu conexión.', 'Supabase did not respond. Check the server and connection.'), DEPLOY: r42T('Supabase devolvió una respuesta no válida. Comprueba la función mimundotea.', 'Supabase returned an invalid response. Check the mimundotea function.'), TIMEOUT: r42T('El servidor tardó demasiado. Comprueba su estado antes de reenviar.', 'The server took too long. Check its status before resending.'), PASSWORD: r42T('Contraseña de 12 a 128 caracteres.', 'Password must contain 12 to 128 characters.'), CRYPTO: r42T('Se requiere un navegador seguro y actualizado.', 'A current, secure browser is required.') })[code] || r42T('No se pudo completar la operación. Revisa los datos y el servidor.', 'Could not complete the operation. Check data and server.'); }
 function r42Proof(email, password) {
     return __awaiter(this, void 0, void 0, function* () {
         if (typeof password !== 'string' || password.length < 12 || password.length > 128)
@@ -1839,8 +1840,8 @@ function r42Account() {
  if(r52AccountPage==='users'){
  const form=panel.querySelector('form');const create=document.createElement('details');create.className='r52-disclosure';create.innerHTML=`<summary>${t('Crear nuevo usuario','Create new user')}</summary>`;form.before(create);create.append(form);
  const entries=Array.from(panel.querySelectorAll('article.r42-item'));
- for(const entry of entries){const detail=document.createElement('details');detail.className='r52-disclosure r52-user';const summary=document.createElement('summary');summary.textContent=entry.querySelector('strong').textContent;detail.dataset.search=(entry.textContent+' '+(entry.querySelector('[name="name"]')?.value||'')).toLowerCase();entry.replaceWith(detail);detail.append(summary,entry);}
- const search=document.createElement('label');search.className='r52-search';search.innerHTML=`${t('Buscar usuario','Find user')}<input id="r52UserSearch" type="search" placeholder="${t('Correo o nombre','Email or name')}">`;create.after(search);
+ for(const entry of entries){const detail=document.createElement('details');detail.className='r52-disclosure r52-user';const summary=document.createElement('summary');summary.textContent=entry.querySelector('strong').textContent+' · '+entry.querySelector('p').textContent;const edited=entry.querySelector('[data-r42-form="adminEdit"] [name="id"]');if(edited&&edited.value===r715EditId)detail.open=true;detail.dataset.search=(entry.textContent+' '+(entry.querySelector('[name="name"]')?.value||'')).toLowerCase();entry.replaceWith(detail);detail.append(summary,entry);}
+ const search=document.createElement('label');search.className='r52-search';search.innerHTML=`${t('Buscar usuario','Find user')}<input id="r52UserSearch" type="search" placeholder="${t('Correo o nombre','Email or name')}">`;create.after(search);const reload=document.createElement('button');reload.type='button';reload.className='outline';reload.dataset.r42Action='refresh';reload.textContent=t('Actualizar lista desde el servidor','Refresh list from server');search.after(reload);if(r61GeneralAdmin()&&r42AdminUsers.some(u=>!Object.hasOwn(u,'adminLevel')||!Array.isArray(u.permissions)||!Array.isArray(u.professionals))){const warn=document.createElement('p');warn.setAttribute('role','alert');warn.textContent=r42Error('ADMIN_VERSION');reload.after(warn);}
  }
  return header+panel.outerHTML;
 }
@@ -1872,6 +1873,24 @@ function r42Run(fn) {
         }
     });
 }
+// R70.15: read once, before r42Run disables controls, and compare against a fresh server read.
+function r715AdminPayload(data,general){
+ const p=Object.fromEntries(data);delete p.staffPermission;delete p.staffProfessional;
+ if(!general){delete p.role;delete p.adminLevel;return p;}
+ if(['assistant','technician'].includes(p.role)){
+  p.permissions=[...new Set(data.getAll('staffPermission').filter(v=>(p.role==='assistant'?['agendaView','agendaManage']:['support','settings','diagnostics']).includes(v)))];
+  if(p.permissions.includes('agendaManage')&&!p.permissions.includes('agendaView'))p.permissions.push('agendaView');
+  if(p.permissions.includes('settings')&&!p.permissions.includes('support'))p.permissions.push('support');
+  p.professionals=p.role==='assistant'?[...new Set(data.getAll('staffProfessional'))]:[];delete p.adminLevel;
+ }else if(!['caregiver','professional'].includes(p.role))delete p.adminLevel;
+ return p;
+}
+function r715Matches(p,u){
+ if(!u||u.id!==p.id||u.name!==String(p.name||'').trim()||u.status!==p.status)return false;
+ for(const k of ['role','adminLevel'])if(p[k]!==undefined&&p[k]!==u[k])return false;
+ for(const k of ['permissions','professionals'])if(p[k]!==undefined&&(!Array.isArray(u[k])||JSON.stringify([...p[k]].sort())!==JSON.stringify([...u[k]].sort())))return false;
+ return true;
+}
 function r42Install() {
     document.addEventListener('submit', e => {
         const f = e.target;
@@ -1879,8 +1898,10 @@ function r42Install() {
             return;
         e.preventDefault();
         e.stopImmediatePropagation();
-        const p = Object.fromEntries(new FormData(f));
         const a = f.dataset.r42Form;
+        const snapshot = new FormData(f);
+        const p = a==='adminEdit'?r715AdminPayload(snapshot,r61GeneralAdmin()):Object.fromEntries(snapshot);
+        if(a==='adminEdit')r715EditId=p.id;
         const rememberDevice = p.remember === 'on';
         delete p.remember;
         r42Run(() => __awaiter(this, void 0, void 0, function* () {
@@ -1895,7 +1916,7 @@ function r42Install() {
             if(a==='adminResetPassword'&&!confirm(r42T('¿Cambiar la contraseña y cerrar las sesiones de esta cuenta?','Change password and revoke this account’s sessions?')))return;
             if (a === 'adminEdit') {
                 const target=r42AdminUsers.find(u=>u.id===p.id);
-                if(r61GeneralAdmin()){const data=new FormData(f);delete p.staffPermission;delete p.staffProfessional;if(['assistant','technician'].includes(p.role)){p.permissions=data.getAll('staffPermission').filter(v=>(p.role==='assistant'?['agendaView','agendaManage']:['support','settings','diagnostics']).includes(v));if(p.permissions.includes('agendaManage')&&!p.permissions.includes('agendaView'))p.permissions.push('agendaView');if(p.permissions.includes('settings')&&!p.permissions.includes('support'))p.permissions.push('support');p.professionals=p.role==='assistant'?data.getAll('staffProfessional'):[];delete p.adminLevel;}else if(!['caregiver','professional'].includes(p.role))delete p.adminLevel;}
+                if(r61GeneralAdmin()&&target&&(!Object.hasOwn(target,'adminLevel')||!Array.isArray(target.permissions)||!Array.isArray(target.professionals)))throw Error('ADMIN_VERSION');
                 if(!r61CanManage(target))throw Error('FORBIDDEN');
                 if(p.role!==undefined&&p.role!==target.role){
                     if(!r61GeneralAdmin())throw Error('FORBIDDEN');
@@ -1916,7 +1937,13 @@ function r42Install() {
                 return;
             const requestStarted = Date.now();
             const d = yield (a==='login'?r64Bound(r42Api(a,p),48000):r42Api(a,p));
-            r42Status = a === 'adminCreate' ? r42T('Cuenta creada. Código enviado al correo del titular.','Account created. Code emailed to the account owner.') : a === 'message' ? r42T('Notificación enviada.', 'Notification sent.') : r42T('Operación realizada.', 'Operation completed.');
+            if(a==='adminEdit'){
+                try{const latest=yield r42Api('adminList');if(!Array.isArray(latest.users))throw Error('SERVER');r42AdminUsers=latest.users;r52UsersReady=true;}
+                catch(e){if(e.message==='AUTH')throw e;throw Error('ADMIN_UNCONFIRMED');}
+                if(!r715Matches(p,r42AdminUsers.find(u=>u.id===p.id)))throw Error('ADMIN_NOT_SAVED');
+                r42Status=r42T('Cambios guardados y verificados en el servidor.','Changes saved and verified on the server.');return;
+            }
+            r42Status = a === 'adminCreate'  ? r42T('Cuenta creada. Código enviado al correo del titular.','Account created. Code emailed to the account owner.') : a === 'message' ? r42T('Notificación enviada.', 'Notification sent.') : r42T('Operación realizada.', 'Operation completed.');
             if (a === 'login') {
                 if (!d.user || d.user.status !== 'active' || !['caregiver','professional','admin','assistant','technician'].includes(d.user.role) || !(/^[a-f0-9]{64}$/).test(d.token || ''))
                     throw Error('LOGIN');
@@ -5269,7 +5296,7 @@ R30_MANUAL_EN.push(['25 · Call audio','Each participant mutes or unmutes their 
 R26_MANUAL.push(["R70.3 · Supabase directo","Las cuentas, agenda, informes e historial se guardan en Supabase. Durante una llamada se consultan señales privadas por HTTPS; al colgar se detiene la consulta. Ambos participantes deben usar R70.3. Los códigos de acceso se envían por correo."]);
 R30_MANUAL_EN.push(["R70.3 · Direct Supabase","Accounts, scheduling, reports and history are stored in Supabase. Private signals are fetched over HTTPS during calls and stop on hangup. Both participants need R70.3. Access codes are sent by email."]);
 
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-r714-diagnostics]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const session=r42Session;if(session?.user?.role!=='technician'||!r714Perm(session.user,'diagnostics'))return;const t=r42T;modal(t('Diagnóstico técnico','Technical diagnostics'),`<section class="panel"><p>${t('Versión','Version')}: R70.14</p><p>${t('Plataforma','Platform')}: ${window.AndroidVoice?'Android':'Web / Windows'}</p><p>${t('Conexión local','Local connection')}: ${navigator.onLine?t('En línea','Online'):t('Sin conexión','Offline')}</p><p>${t('Pantalla','Screen')}: ${window.innerWidth} × ${window.innerHeight}</p><p>${t('WebRTC disponible','WebRTC available')}: ${typeof RTCPeerConnection==='function'?'✓':'—'}</p><p id="r714Diag" role="status">${t('Comprobando servidor…','Checking server…')}</p></section>`);const start=Date.now();try{await r42Api('me');if(session===r42Session&&$('#r714Diag'))$('#r714Diag').textContent=t('Servidor y sesión correctos','Server and session OK')+' · '+(Date.now()-start)+' ms';}catch(e){if(session===r42Session&&$('#r714Diag'))$('#r714Diag').textContent=t('Error de conexión o sesión','Connection or session error')+' · '+r42Error(e.message);}},true);
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-r714-diagnostics]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const session=r42Session;if(session?.user?.role!=='technician'||!r714Perm(session.user,'diagnostics'))return;const t=r42T;modal(t('Diagnóstico técnico','Technical diagnostics'),`<section class="panel"><p>${t('Versión','Version')}: R70.15</p><p>${t('Plataforma','Platform')}: ${window.AndroidVoice?'Android':'Web / Windows'}</p><p>${t('Conexión local','Local connection')}: ${navigator.onLine?t('En línea','Online'):t('Sin conexión','Offline')}</p><p>${t('Pantalla','Screen')}: ${window.innerWidth} × ${window.innerHeight}</p><p>${t('WebRTC disponible','WebRTC available')}: ${typeof RTCPeerConnection==='function'?'✓':'—'}</p><p id="r714Diag" role="status">${t('Comprobando servidor…','Checking server…')}</p></section>`);const start=Date.now();try{await r42Api('me');if(session===r42Session&&$('#r714Diag'))$('#r714Diag').textContent=t('Servidor y sesión correctos','Server and session OK')+' · '+(Date.now()-start)+' ms';}catch(e){if(session===r42Session&&$('#r714Diag'))$('#r714Diag').textContent=t('Error de conexión o sesión','Connection or session error')+' · '+r42Error(e.message);}},true);
 
 ;
 // R70.4 · The primary connection stays in place; only the invited adult gets new links.

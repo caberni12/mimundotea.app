@@ -982,3 +982,5 @@ body.r66-call-active #main,body.r705-board-docked #main{padding-bottom:var(--r70
 
 /* R70.14: staff permission controls */
 .r42-panel fieldset[data-r714-for]{min-width:0;max-width:100%;border:1px solid #9ab7bf;border-radius:12px;padding:10px;margin:8px 0;display:grid;gap:8px}.r42-panel fieldset[data-r714-for][hidden]{display:none!important}.r42-panel fieldset[data-r714-for] select{width:100%;min-width:0;max-width:100%;}.r42-panel fieldset[data-r714-for] .check{display:flex;align-items:center;gap:8px;white-space:normal}.r42-panel fieldset[data-r714-for] input[type=checkbox]{width:20px;min-width:20px;height:20px;flex:none}
+
+.r716-update{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px}.r716-update p{flex-basis:100%;margin:0}.r716-update p:empty{display:none}.r716-update button{min-height:44px}

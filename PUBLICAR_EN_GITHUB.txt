@@ -1,10 +1,14 @@
-MI MUNDO TEA R70.5 — ARCHIVOS PLANOS PARA GITHUB PAGES
+MI MUNDO TEA R70.17 — ARCHIVOS PLANOS PARA GITHUB PAGES
 
-Sube el contenido de esta carpeta al mismo origen de publicación de GitHub
-Pages que usabas con R70.3. Incluye .nojekyll. index.html es la web oficial
-y app.html abre la aplicación. No subas el ZIP como un solo archivo.
+Sube el contenido de esta carpeta a la raíz que utiliza GitHub Pages en
+caberni12/mimundotea.app. Incluye .nojekyll e index.html. app.html abre la app.
+No subas el ZIP como archivo único. Conserva los demás archivos del repositorio.
 
-Si ya desplegaste la Edge Function de R70.4, no reemplaces ni cambies nada
-en Supabase. Actualiza ambos clientes a R70.5 para usar el nuevo tablero
-compartido. Para las invitaciones de la R70.4, la función de servidor R70.4
-debe estar instalada. No publiques SQL privado ni secretos.
+El ZIP web no incluye un catálogo vacío. No borres el catálogo que pudiera
+estar publicado. Para publicar una actualización nativa, primero compila,
+sube y verifica cada instalador real con PUBLICAR_ACTUALIZACION.bat del
+proyecto completo. Solo entonces publica el actualizaciones.json resultante
+en la raíz publicada (junto a index.html).
+
+No hace falta recrear usuarios ni ejecutar SQL. No publiques claves, SQL
+privado, comprobantes de cuentas ni el proyecto completo en la web.

@@ -1022,3 +1022,11 @@ body.r66-call-active #main,body.r705-board-docked #main{padding-bottom:var(--r70
 #r718CardPreview>button{display:block;width:100%;min-height:54px;margin:16px 0 0;font-size:1.1rem;border-radius:12px;background:#176b60;color:white;border:1px solid #176b60;touch-action:manipulation}
 @media(max-width:720px){#modal.r718-tele{width:calc(100vw - 12px)!important;max-width:calc(100vw - 12px)!important;padding:10px!important}#modal.r718-tele .r65-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px}#modal.r718-tele #r65Contacts{max-height:24dvh}#modal.r718-tele #r65Chat.r67-active-call .r65-layout{display:block!important}#modal.r718-tele #r65Form{grid-template-columns:minmax(0,1fr)}#modal.r718-tele #r704Stage{grid-auto-rows:clamp(125px,26dvh,260px)}#modal.r718-tele.r684-expanded #r704Stage{grid-auto-rows:clamp(125px,35dvh,420px)}#modal.r718-tele #r65Call .r704-toolbar{gap:7px}#modal.r718-tele #r65Call.r704-call .r704-toolbar button{width:46px;height:46px}}
 @media(max-height:440px){#r718CardPreview .r718-big-card img{height:30dvh}#r718CardPreview{padding:10px}#r718CardPreview>button{margin-top:8px;min-height:44px}}
+
+/* R70.19: stable call-entry hit targets on mobile. */
+#r66DirectHeader,[data-r65-open],[data-r66-direct],[data-r51-option="calls"],[data-r51-option="support"],#r719RetryCall{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+#r719CallGate{padding:12px 0;display:grid;gap:12px;align-content:start;}
+#r719RetryCall[hidden]{display:none!important;}
+
+/* R70.20: dedicated microphone gesture; do not let WebView turn the tap into a scroll. */
+#r65Call #r67-audio,#r66Dock #r708DockMic{touch-action:none!important; -webkit-tap-highlight-color:transparent;isolation:isolate}

@@ -995,7 +995,7 @@ function r14Open() {
     catalogBusy = false;
     r14Query = '';
     r14Group = '';
-    modal('Biblioteca de pictogramas', `<form id="catalogForm" class="stack"><p>Catálogo completo en español. Activa una vez la biblioteca para consultar todas las imágenes automáticamente. Las tarjetas básicas se preparan para uso sin conexión.</p><label class="check"><input type="checkbox" id="catalogConsent" ${r14Allowed() ? 'checked' : ''}> Confirmo el uso no comercial de estos recursos.</label><div class="actions">${btn('Actualizar biblioteca', 'r14-sync', '', 'primary')}${btn('Desactivar biblioteca', 'r14-disable', '', 'outline')}</div><p id="r14Info" role="status" aria-live="polite"></p>${role === 'parent' ? `<section class="panel"><h3>Acceso del niño a toda la biblioteca</h3><p>Habilita todas las tarjetas aptas para niños en este perfil, sin guardarlas una por una. El catálogo se consulta por páginas.</p><div class="actions">${btn('Habilitar todos los pictogramas', 'r17-enable', 'type="button"', 'primary')}${btn('Deshabilitar acceso completo', 'r17-disable', 'type="button"', 'outline')}</div><p id="r17AccessStatus" role="status"></p></section>` : ''}<label>Buscar palabra<input name="term" type="search" maxlength="60" placeholder="Agua, comer, casa…"></label><label>Categoría<select id="r14Group"><option value="">Todas las categorías</option></select></label><button type="submit" class="primary">Buscar</button></form><p id="catalogStatus" role="status"></p><div id="catalogResults" class="catalog-results"></div><div id="catalogPages" class="actions"></div><p class="muted">${esc(CATALOG_CREDIT)} Uso comercial sujeto a autorización escrita. Solo se consulta el catálogo general; no se envían perfiles ni palabras del niño.</p>`);
+    modal('Biblioteca de pictogramas', `<form id="catalogForm" class="stack"><p>Catálogo completo en español. Activa una vez la biblioteca para consultar todas las imágenes automáticamente. Las tarjetas básicas se preparan para uso sin conexión.</p><label class="check"><input type="checkbox" id="catalogConsent" ${r14Allowed() ? 'checked' : ''}> Confirmo el uso no comercial de estos recursos.</label><div class="actions">${btn('Actualizar biblioteca', 'r14-sync', '', 'primary')}${btn('Desactivar biblioteca', 'r14-disable', '', 'outline')}</div><p id="r14Info" role="status" aria-live="polite"></p>${(role === 'parent'||role==='professional'&&r42Session?.user?.role==='professional') ? `<section class="panel"><h3>Acceso del tablero a toda la biblioteca</h3><p>Habilita todas las tarjetas aptas para niños en este perfil, sin guardarlas una por una. El catálogo se consulta por páginas.</p><div class="actions">${btn('Habilitar todos los pictogramas', 'r17-enable', 'type="button"', 'primary')}${btn('Deshabilitar acceso completo', 'r17-disable', 'type="button"', 'outline')}</div><p id="r17AccessStatus" role="status"></p></section>` : ''}<label>Buscar palabra<input name="term" type="search" maxlength="60" placeholder="Agua, comer, casa…"></label><label>Categoría<select id="r14Group"><option value="">Todas las categorías</option></select></label><button type="submit" class="primary">Buscar</button></form><p id="catalogStatus" role="status"></p><div id="catalogResults" class="catalog-results"></div><div id="catalogPages" class="actions"></div><p class="muted">${esc(CATALOG_CREDIT)} Uso comercial sujeto a autorización escrita. Solo se consulta el catálogo general; no se envían perfiles ni palabras del niño.</p>`);
     r17Status();
     if (r14Allowed()) {
         r14Display();
@@ -1129,7 +1129,7 @@ function r17Enabled() {
 }
 function r17Set(enabled) {
     var _a;
-    if (role !== 'parent' || !adult)
+    if (!adult || !(role==='parent'||role==='professional'&&r42Session?.user?.role==='professional'))
         return;
     if (enabled && !((_a = $('#catalogConsent')) === null || _a === void 0 ? void 0 : _a.checked)) {
         $('#r17AccessStatus').textContent = 'Confirma primero las condiciones de uso.';
@@ -1245,7 +1245,7 @@ function r14Action(a) {
     else if (a === 'r14-disable') {
         try {
             localStorage.removeItem(R14_PREF);
-            if (role === 'parent')
+            if (role === 'parent'||role==='professional'&&r42Session?.user?.role==='professional')
                 localStorage.removeItem(r17Key());
         }
         catch (_b) { }
@@ -1451,7 +1451,7 @@ document.addEventListener('input', e => {
     });
     $('#r26ManualCount').textContent = count ? count + (r30Lang === 'en' ? ' topics' : ' temas') : (r30Lang === 'en' ? 'No matches. Try another word.' : 'No hay coincidencias. Prueba otra palabra.');
 });
-const VERSION = '1.0.13 R70.18', KEY = 'mimundo-tea-v1', $ = s => document.querySelector(s), esc = v => String(v !== null && v !== void 0 ? v : '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8), today = () => new Date().toLocaleDateString('en-CA'), clone = x => JSON.parse(JSON.stringify(x));
+const VERSION = '1.0.13 R70.20', KEY = 'mimundo-tea-v1', $ = s => document.querySelector(s), esc = v => String(v !== null && v !== void 0 ? v : '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8), today = () => new Date().toLocaleDateString('en-CA'), clone = x => JSON.parse(JSON.stringify(x));
 const groups = { 'Expresarme': '👤|Yo;💬|Quiero;🙅|No quiero;✅|Sí;❌|No;🤚|Ayuda;🔁|Otra vez;⏳|Esperar;🛑|Parar;🙋|Mi turno;👉|Eso;❓|No entiendo;👋|Hola;🙏|Gracias;🗣️|Escúchame;👍|Me gusta;👎|No me gusta;🆓|Elegir', 'Necesidades': '💧|Agua;🍽️|Tengo hambre;🚽|Baño;😴|Descansar;🧥|Tengo frío;☀️|Tengo calor;🩹|Me duele;🔇|Silencio;🫂|Un abrazo;🧍|Espacio;🎧|Audífonos;🪥|Lavar dientes;🧼|Lavar manos;🛁|Ducha;💊|Necesito a un adulto', 'Comida': '🍎|Manzana;🍌|Plátano;🍞|Pan;🥛|Leche;🍚|Arroz;🍗|Pollo;🥣|Sopa;🍝|Fideos;🥕|Zanahoria;🧃|Jugo;🥚|Huevo;🍓|Frutilla', 'Personas y lugares': '🏠|Casa;🏫|Colegio;👩|Mamá;👨|Papá;🧑|Cuidador;👩‍🏫|Profe;🧑‍⚕️|Profesional;🧒|Amigo;🛒|Tienda;🌳|Parque;🚌|Bus;🏥|Centro de salud', 'Actividades': '🎮|Jugar;📚|Leer;🎨|Dibujar;🎵|Música;🚶|Caminar;🧱|Construir;📺|Ver un video;⚽|Pelota;🧩|Rompecabezas;🛏️|Dormir;🎒|Preparar mochila', 'Emociones': '😊|Feliz;😢|Triste;😠|Enojado;😟|Preocupado;😨|Asustado;😌|Tranquilo;😵‍💫|Abrumado;😕|Confundido;😴|Cansado;🤔|No sé' };
 
 // R53: curated offline visual vocabulary. Prior IDs remain stable.
@@ -1841,6 +1841,7 @@ function r42Account() {
  if(['professional','caregiver'].includes(u.role))cards.push(r52Card(t('Teleasistencia directa','Direct teleassistance'),t('Chat y llamadas con tus vínculos activos','Chat and calls with active links'),'▣','data-r65-open="care"'));
  if(u.role!=='technician'||r714Perm(u,'support'))cards.push(r52Card(t('Soporte técnico','Technical support'),t('Chat, llamadas y asistencia de configuración','Chat, calls and configuration assistance'),'✉','data-r65-open="support"'));
  if(r48Workspace(u))cards.push(r52Card(u.role==='professional'?t('Herramientas infantiles','Child tools'):t('Espacio infantil','Child space'),u.role==='professional'?t('Practicar CAA, aprendizaje y rutinas en tu perfil local','Practice AAC, learning and routines in your local workspace'):t('Comunicar, aprender y jugar','Communicate, learn and play'),'⌂','data-r42-action="child"'));
+ if(u.role==='professional')cards.push(r52Card(t('Gestionar pictogramas','Manage pictograms'),t('Cargar imágenes, buscar en la biblioteca y editar tu tablero local','Upload images, search the library and edit your local board'),'▦','data-r719-pictograms'));
  if(r48Workspace(u))cards.push(r52Card(u.role==='professional'?t('Configurar herramientas','Configure tools'):t('Panel del cuidador','Caregiver panel'),t('Perfiles y preferencias locales','Local profiles and preferences'),'⚙','data-r42-action="parent"'));
  if(u.role==='technician'&&r714Perm(u,'diagnostics'))cards.push(r52Card(t('Diagnóstico técnico','Technical diagnostics'),t('Estado de conexión y dispositivo','Connection and device status'),'⚙','data-r714-diagnostics'));
  if(r714Admin(u)){
@@ -2038,10 +2039,11 @@ function r42Install() {
             return;
         }
         if (['parent','child','professional'].includes(a)) {
-            if(!r48Workspace()||(a==='professional'&&!r48Admin()))return;
-            if(a!=='child'&&!r62AdultOpen){r62Unlock(a,false);return;} if(a==='child')r62AdultOpen=false;
+            if(!r48Workspace()||(a==='professional'&&!r48Admin()&&r42Session.user.role!=='professional'))return;
+            const target=r42Session.user.role==='professional'&&a==='parent'?'professional':a;
+            if(a!=='child'&&!r62AdultOpen){r62Unlock(target,false);return;} if(a==='child')r62AdultOpen=false;
             r52LoadSerial++;r52PageLoading=false;r52AdultPage='home';
-            role=a;adult=a!=='child';pendingRole=null;resetSelection();
+            role=target;adult=a!=='child';pendingRole=null;resetSelection();
             navigate(adult?'adult':'home');
             r44Check();
             return;
@@ -4418,9 +4420,16 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', r18Stop);
 function calm() { const base = calmBase(), at = base.indexOf('<div class="split">'); return at < 0 ? base + r18Media() : base.slice(0, at) + r18Media() + base.slice(at); }
+function r719Pictograms(){
+ if(!r51ValidUser(r42Session?.user)||r42Session.user.role!=='professional')return;
+ if(r65Chat?.call){toast(r42T('Finaliza la llamada antes de editar pictogramas.','End the call before editing pictograms.'));return;}
+ const open=()=>{if(r42Session?.user?.role!=='professional'||!r62AdultOpen)return;role='professional';adult=true;screen='adult';r52AdultPage='words';resetSelection();render();window.scrollTo(0,0);};
+ if(r62AdultOpen){open();return;}r62Unlock('professional',false,false,open);
+}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-r719-pictograms]'))return;e.preventDefault();e.stopImmediatePropagation();r719Pictograms();},true);
 function adultView(){
  const t=r42T,pro=role==='professional';
- const groups=[['profiles','Perfiles','Seleccionar o gestionar perfiles','♙'],['links','Vinculaciones','Conectar con profesionales','↔'],['board','Tablero visual','Comunicación e impresión','▦'],['preferences','Accesibilidad','Voz, imágenes y preferencias','⚙'],['words','Comunicador','Fotos y pictogramas','▤'],['sequences','Rutinas e historias','Actividades y secuencias','☷'],['usage','Registro de uso','Consultar y exportar registros','▥'],['privacy','Privacidad y respaldo','Copias y restauración','◇'],['media','Espacio tranquilo','Configurar videos y música','♫']];
+ const groups=[['profiles','Perfiles','Seleccionar o gestionar perfiles','♙'],['links','Vinculaciones','Conectar con profesionales','↔'],['board','Tablero visual','Comunicación e impresión','▦'],['preferences','Accesibilidad','Voz, imágenes y preferencias','⚙'],['words','Pictogramas y comunicador','Cargar imágenes y biblioteca','▤'],['sequences','Rutinas e historias','Actividades y secuencias','☷'],['usage','Registro de uso','Consultar y exportar registros','▥'],['privacy','Privacidad y respaldo','Copias y restauración','◇'],['media','Espacio tranquilo','Configurar videos y música','♫']];
  const english=[['Profiles','Select or manage profiles'],['Links','Connect with professionals'],['Visual board','Communication and printing'],['Accessibility','Voice, pictures and preferences'],['Communicator','Photos and pictograms'],['Routines and stories','Activities and sequences'],['Usage records','Review and export records'],['Privacy and backup','Back up and restore'],['Quiet space','Configure videos and music']];
  const allowed=groups.filter(g=>!pro||!['profiles','links','privacy','media'].includes(g[0]));
  if(r52AdultPage==='home'||!allowed.some(g=>g[0]===r52AdultPage))return `<section class="r52-hero"><div class="r52-eyebrow">${t('AJUSTES','SETTINGS')}</div><h1>${pro?t('Panel profesional','Professional panel'):t('Panel del cuidador','Caregiver panel')}</h1><p>${t('Selecciona una categoría para gestionar el entorno infantil.','Choose a category to manage the child workspace.')}</p><button type="button" class="r52-return outline" data-act="adult-exit">‹ ${t('Volver','Back')}</button></section><section class="r52-dashboard">${allowed.map(g=>{const e=english[groups.indexOf(g)];return r52Card(t(g[1],e[0]),t(g[2],e[1]),g[3],`data-r52-adult="${g[0]}"`)}).join('')}</section>`;
@@ -4431,7 +4440,7 @@ function adultView(){
  const temp=document.createElement('template');temp.innerHTML=adultViewBase();
  const match={profiles:'Perfiles de este dispositivo',board:'Tablero visual',preferences:'Preferencias de accesibilidad',words:'Comunicador personalizado',usage:'Registro de uso',privacy:'Privacidad y respaldo'};
  const panel=Array.from(temp.content.children).find(x=>g[0]==='sequences'?x.classList.contains('split'):x.classList.contains('panel')&&x.querySelector('h2')?.textContent.startsWith(match[g[0]]));
- return r52PageHeader(t(g[1],e[0]),'adult')+(panel?panel.outerHTML:'')+(g[0]==='words'?r62CloudPanel():'');
+ return r52PageHeader(t(g[1],e[0]),'adult')+(panel?panel.outerHTML:'')+(g[0]==='words'?(pro?`<p class="muted">${t('Los pictogramas se guardan en tu perfil profesional local. No modifican el dispositivo del cuidador.','Pictograms are saved to your local professional profile. They do not change the caregiver device.')}</p>`:'')+r62CloudPanel():'');
 }
 let r44Checking = false;
 function r44Check(force = false) {
@@ -4531,7 +4540,7 @@ function r51OpenGear() {
     if (d.open)
         return;
     const row = (label, action, icon) => `<button type="button" class="outline r51-option" data-r51-option="${action}"><span aria-hidden="true">${icon}</span><strong>${label}</strong></button>`;
-    d.innerHTML = `<div class="r51-gear-head"><h2 id="r51GearTitle">${t('Ajustes y cuenta', 'Settings and account')}</h2><button type="button" class="outline" data-r51-option="close" aria-label="${t('Cerrar', 'Close')}">✕</button></div><p class="r51-account-label">${esc(u.name)} · ${esc(r61RoleLabel(u))}</p><div class="r51-options">${row(t('Inicio','Home'),'home','⌂')}${u.role==='caregiver'?row(t('Vinculaciones','Links'),'links','↔'):''}${r48Workspace(u) ? row(t('Espacio infantil', 'Child space'), 'child', '⌂') + row(t('Ajustes del cuidador', 'Caregiver settings'), 'parent', '⚙') : ''}${u.role === 'admin' ? row(t('Panel profesional', 'Professional panel'), 'professional', '✚') + row(t('Usuarios', 'Users'), 'management', '▤') + row(t('Enviar mensajes','Send messages'),'send','✉') : ''}${row(u.role === 'professional' ? t('Vinculaciones y materiales', 'Links and materials') : t('Mi cuenta', 'My account'), 'account', '●')}${u.role!=='admin'?row(t('Audio y videollamadas','Audio and video calls'),'calls','☎'):''}${row(t('Soporte técnico','Technical support'),'support','✉')}${row(t('Notificaciones', 'Notifications'), 'inbox', '♧')}${row(t('Manual de uso','User manual'),'manual','▤')}${row(t('Contacto y aportes', 'Contact and contributions'), 'contact', '♡')}${row(t('Ver bienvenida', 'See welcome'), 'splash', '✦')}${row(t('Actualizar datos', 'Refresh data'), 'refresh', '↻')}${row(t('Cerrar sesión', 'Sign out'), 'logout', '↪')}</div><div class="r51-lang"><label>${t('Idioma', 'Language')}<select id="r51Language"><option value="es">Español</option><option value="en">English</option></select></label><button type="button" class="outline" data-r51-option="voice">${t('Probar voz', 'Test voice')}</button></div><p class="muted">${t('Las opciones corresponden a tu cuenta. Cierra sesión si compartes el dispositivo.', 'Options depend on your account. Sign out on shared devices.')}</p>`;
+    d.innerHTML = `<div class="r51-gear-head"><h2 id="r51GearTitle">${t('Ajustes y cuenta', 'Settings and account')}</h2><button type="button" class="outline" data-r51-option="close" aria-label="${t('Cerrar', 'Close')}">✕</button></div><p class="r51-account-label">${esc(u.name)} · ${esc(r61RoleLabel(u))}</p><div class="r51-options">${row(t('Inicio','Home'),'home','⌂')}${u.role==='caregiver'?row(t('Vinculaciones','Links'),'links','↔'):''}${r48Workspace(u) ? row(t('Espacio infantil', 'Child space'), 'child', '⌂') + row(u.role==='professional'?t('Configurar herramientas','Configure tools'):t('Ajustes del cuidador', 'Caregiver settings'), 'parent', '⚙') : ''}${u.role==='professional'?row(t('Gestionar pictogramas','Manage pictograms'),'pictograms','▦'):''}${u.role === 'admin' ? row(t('Panel profesional', 'Professional panel'), 'professional', '✚') + row(t('Usuarios', 'Users'), 'management', '▤') + row(t('Enviar mensajes','Send messages'),'send','✉') : ''}${row(u.role === 'professional' ? t('Vinculaciones y materiales', 'Links and materials') : t('Mi cuenta', 'My account'), 'account', '●')}${u.role!=='admin'?row(t('Audio y videollamadas','Audio and video calls'),'calls','☎'):''}${row(t('Soporte técnico','Technical support'),'support','✉')}${row(t('Notificaciones', 'Notifications'), 'inbox', '♧')}${row(t('Manual de uso','User manual'),'manual','▤')}${row(t('Contacto y aportes', 'Contact and contributions'), 'contact', '♡')}${row(t('Ver bienvenida', 'See welcome'), 'splash', '✦')}${row(t('Actualizar datos', 'Refresh data'), 'refresh', '↻')}${row(t('Cerrar sesión', 'Sign out'), 'logout', '↪')}</div><div class="r51-lang"><label>${t('Idioma', 'Language')}<select id="r51Language"><option value="es">Español</option><option value="en">English</option></select></label><button type="button" class="outline" data-r51-option="voice">${t('Probar voz', 'Test voice')}</button></div><p class="muted">${t('Las opciones corresponden a tu cuenta. Cierra sesión si compartes el dispositivo.', 'Options depend on your account. Sign out on shared devices.')}</p>`;
     const lang = d.querySelector('#r51Language');
     lang.value = r30Lang;
     lang.onchange = () => { d.close(); $('#r30Language').value = lang.value; r30SetLanguage(lang.value); };
@@ -4574,6 +4583,7 @@ function r51InstallGear() {
         if (a==='account'||a==='management'||a==='send'){
             r52OpenPage(a==='management'?'users':a==='send'?'messages':r42Session.user.role==='professional'?'links':'account');return;
         }
+        if(a==='pictograms'){r719Pictograms();return;}
         if(a==='calls'||a==='support'){r710OpenCalls(null,a==='support'?'support':'care');return;}
         if(a==='refresh'){r52FetchPage(true);r44Check();return;}
         if (a==='manual'){r26Manual();return;}
@@ -4613,7 +4623,7 @@ save();
 render();
 refreshNativeVoices();
 if (!window.AndroidVoice && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol))
-    navigator.serviceWorker.register('./sw.js?r=70.18').catch(() => { });
+    navigator.serviceWorker.register('./sw.js?r=70.20').catch(() => { });
 r14Init();
 function r25Unavailable(id, code) {
     if (!r25Active || r25Active.id !== id || r25Active.profile !== P().id || !r18Id.test(id) || !(r19Child() || r18Adult()))
@@ -4694,7 +4704,7 @@ let r681Track;
         return s;
     };
     function buttonOf(target) { return target instanceof Element ? target.closest('button') : null; }
-    function available(b) { return b && !b.hasAttribute('data-r711-mic') && !b.disabled && b.getAttribute('aria-disabled') !== 'true' && !b.closest('#r19ChildSearch,#r18Search,.r19-presets') && !['preset', 'next'].includes(b.dataset.r18); }
+    function available(b) { return b && !b.hasAttribute('data-r711-mic') && !b.matches('#r66DirectHeader,[data-r65-open],[data-r66-direct],[data-r51-option="calls"],[data-r51-option="support"]') && !b.disabled && b.getAttribute('aria-disabled') !== 'true' && !b.closest('#r19ChildSearch,#r18Search,.r19-presets') && !['preset', 'next'].includes(b.dataset.r18); }
     function paint(b, s) {
         if ((s.flash || s.pending) && getComputedStyle(b).position === 'static')
             b.classList.add('r24-position');
@@ -5138,8 +5148,25 @@ async function r710ValidateCallSession(){
  entry.promise=(async()=>{const d=await r67Api('me');if(session!==r42Session||!r51ValidUser(d?.user)||d.user.id!==session.user.id||d.user.role!==session.user.role)throw Error('AUTH');return session;})();
  try{return await entry.promise;}finally{if(r710Validation===entry)r710Validation=null;}
 }
+var r719Opening=null;
 async function r710OpenCalls(incoming=null,channel='care',direct=null){
- try{const session=await r710ValidateCallSession();if(session!==r42Session)return false;r65Open(incoming,channel,direct,session);return !!r65Chat&&r65Chat.session===session;}catch(e){toast(r65Error(e));return false;}
+ const session=r42Session;if(!r51ValidUser(session?.user)){toast(r65T('Sesión vencida.','Session expired.'));return false;}
+ if(r65Chat?.call){if(r65Chat.docked)r66Undock(r65Chat);else toast(r65T('La llamada está activa.','Call is active.'));return true;}
+ if(r65Chat&&r65Chat.session===session&&r65Chat.channel===channel&&r65Live(r65Chat)){if(direct)r65Select(r65Chat,direct);return true;}
+ if(r719Opening?.session===session&&$('#r719CallGate')?.isConnected&&$('#modal').open)return r719Opening.promise;
+ const t=r65T;
+ modal(channel==='support'?t('Soporte técnico','Technical support'):t('Teleasistencia directa','Direct teleassistance'),`<section id="r719CallGate" data-r30-preserve><p id="r719CallStatus" role="status" aria-live="polite">${t('Comprobando conexión y sesión…','Checking connection and session…')}</p><button type="button" class="outline" id="r719RetryCall" hidden>${t('Reintentar','Retry')}</button></section>`);
+ $('#modal').classList.add('r718-tele');
+ const gate=$('#r719CallGate'),entry={session,promise:null};r719Opening=entry;
+ const live=()=>r42Session===session&&$('#modal').open&&$('#r719CallGate')===gate;
+ gate.querySelector('#r719RetryCall').onclick=()=>r710OpenCalls(incoming,channel,direct);
+ entry.promise=(async()=>{let timer;try{
+  const verified=await Promise.race([r710ValidateCallSession(),new Promise((_,reject)=>{timer=setTimeout(()=>{if(r710Validation?.session===session)r710Validation=null;reject(Error('TIMEOUT'));},12000);})]);
+  if(!live()||verified!==session)return false;
+  r65Open(incoming,channel,direct,verified);return !!r65Chat&&r65Chat.session===session;
+ }catch(e){if(live()){gate.querySelector('#r719CallStatus').textContent=r65Error(e);gate.querySelector('#r719RetryCall').hidden=false;}return false;}
+ finally{clearTimeout(timer);if(r719Opening===entry)r719Opening=null;}})();
+ return entry.promise;
 }
 function r65Allowed(){return r51ValidUser(r42Session?.user)&&(role!=='child'||r42Session.user.role==='professional'||!!r65Chat?.docked||(r65Chat?.callOnly===true&&r65Chat.session===r42Session));}
 function r65Live(c){return r65Allowed()&&r65Chat===c&&c.session===r42Session&&($('#modal').open||c.docked)&&!!$('#r65Chat');}
@@ -5187,9 +5214,9 @@ function r684SetView(c,a,expanded){if(!r65Live(c)||c.call!==a)return;a.expandedV
 function r65CallUi(c,a){r704MountCall(c,a);}
 function r65CallStatus(c,a,s,phase){if(!r65Live(c)||c.call!==a)return;a.statusText=s;if(phase)a.phase=phase;const el=$('#r65CallStatus');if(el&&el.textContent!==s)el.textContent=s;r704Phase(a,a.phase||'prepare');}
 async function r67Capture(kind,deviceId=''){if(!navigator.mediaDevices?.getUserMedia)return null;let expired=false,timer;const request=navigator.mediaDevices.getUserMedia(kind==='audio'?{audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,...(deviceId?{deviceId:{exact:deviceId}}:{})},video:false}:{audio:false,video:{width:{ideal:960,max:1280},height:{ideal:720,max:720},frameRate:{ideal:24,max:30},facingMode:'user'}});request.then(x=>{if(expired)x.getTracks().forEach(t=>t.stop());},()=>{});try{return await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{expired=true;reject(Error('MEDIA_TIMEOUT'));},12000);})]);}catch(e){return null;}finally{clearTimeout(timer);}}
-async function r65Media(c,mode){if(!window.RTCPeerConnection||!window.MediaStream)throw Error('MEDIA');const a=c.call,stream=new MediaStream();try{window.AndroidVoice?.closeVideo?.();window.AndroidVoice?.stop?.();}catch(_){}for(const kind of (mode==='video'?['audio','video']:['audio'])){const part=await r67Capture(kind);if(part)for(const t of part.getTracks()){if(t.kind==='audio')t.enabled=!a?.micMuted;stream.addTrack(t);}if(c.call!==a||!r65Live(c)){stream.getTracks().forEach(t=>t.stop());throw Error('AUTH');}}return stream;}
-function r67MediaNote(a){const missing=[];if(!a.stream.getAudioTracks().some(t=>t.readyState==='live'))missing.push(r65T('micrófono','microphone'));if(a.mode==='video'&&!a.stream.getVideoTracks().some(t=>t.readyState==='live'))missing.push(r65T('cámara','camera'));return missing.length?r65T('Sin acceso a: ','Unavailable: ')+missing.join(', ')+r65T('. Puedes recibir medios y usar el chat. Reintenta cuando esté libre.','. You can receive media and use chat. Retry when available.'):'';}
-async function r67RetryMedia(c,a){if(a.retrying||a.micSwitch||a.mediaPending||c.call!==a)return;a.retrying=true;const b=$('#r67Retry');if(b)b.disabled=true;r67UpdateMedia(a);try{for(const kind of (a.mode==='video'?['audio','video']:['audio'])){if(a.stream.getTracks().some(t=>t.kind===kind&&t.readyState==='live'))continue;const part=await r67Capture(kind);if(!part)continue;if(c.call!==a){part.getTracks().forEach(t=>t.stop());return;}for(const track of part.getTracks()){try{if(kind==='audio'){track.enabled=!a.micMuted;a.micCandidate=track;}if(!(kind==='video'&&a.shareStream))await r704ReplaceTrack(a,kind,track);if(c.call!==a){track.stop();continue;}a.stream.getTracks().filter(t=>t.kind===kind).forEach(t=>{t.stop();a.stream.removeTrack(t);});a.stream.addTrack(track);track.onended=()=>r67UpdateMedia(a);}catch(_){track.stop();}}}if(c.call===a){const local=$('#r65Local');if(local&&!a.shareStream){local.hidden=false;local.srcObject=a.stream;local.play().catch(()=>{});}r67UpdateMedia(a);}}finally{a.micCandidate=null;a.retrying=false;if(b)b.disabled=false;r705RefreshMic(c,a);}}
+async function r65Media(c,mode){if(!window.RTCPeerConnection||!window.MediaStream)throw Error('MEDIA');const a=c.call,stream=new MediaStream();if(a)a.stream=stream;try{window.AndroidVoice?.closeVideo?.();window.AndroidVoice?.stop?.();}catch(_){}for(const kind of (mode==='video'?['audio','video']:['audio'])){if(kind==='audio'&&a?.micMuted)continue;const part=await r67Capture(kind);if(part)for(const t of part.getTracks()){if(t.kind==='audio'&&a?.micMuted){t.stop();continue;}stream.addTrack(t);}if(c.call!==a||!r65Live(c)){stream.getTracks().forEach(t=>t.stop());throw Error('AUTH');}}return stream;}
+function r67MediaNote(a){const missing=[];if(!a.micMuted&&!a.stream.getAudioTracks().some(t=>t.readyState==='live')&&!a.micSwitch&&!a.mediaPending)missing.push(r65T('micrófono','microphone'));if(a.mode==='video'&&!a.stream.getVideoTracks().some(t=>t.readyState==='live'))missing.push(r65T('cámara','camera'));return missing.length?r65T('Sin acceso a: ','Unavailable: ')+missing.join(', ')+r65T('. Puedes recibir medios y usar el chat. Reintenta cuando esté libre.','. You can receive media and use chat. Retry when available.'):'';}
+async function r67RetryMedia(c,a){if(a.retrying||a.micSwitch||a.mediaPending||c.call!==a)return;a.retrying=true;const b=$('#r67Retry');if(b)b.disabled=true;r67UpdateMedia(a);try{for(const kind of (a.mode==='video'?['audio','video']:['audio'])){if(kind==='audio'&&a.micMuted||a.stream.getTracks().some(t=>t.kind===kind&&t.readyState==='live'))continue;const part=await r67Capture(kind);if(!part)continue;if(c.call!==a){part.getTracks().forEach(t=>t.stop());return;}for(const track of part.getTracks()){try{if(kind==='audio'){if(a.micMuted){track.stop();continue;}track.enabled=true;a.micCandidate=track;}if(!(kind==='video'&&a.shareStream))await r704ReplaceTrack(a,kind,track);if(c.call!==a||kind==='audio'&&(a.micMuted||!r705TrackLive(track))){track.stop();continue;}a.stream.getTracks().filter(t=>t.kind===kind).forEach(t=>{t.stop();a.stream.removeTrack(t);});a.stream.addTrack(track);track.onended=()=>r67UpdateMedia(a);}catch(_){track.stop();}}}if(c.call===a){const local=$('#r65Local');if(local&&!a.shareStream){local.hidden=false;local.srcObject=a.stream;local.play().catch(()=>{});}r67UpdateMedia(a);}}finally{a.micCandidate=null;a.retrying=false;if(b)b.disabled=false;r705RefreshMic(c,a);}}
 function r67UpdateMedia(a){
  const t=r65T,note=$('#r67MediaNote');if(note){note.textContent=r67MediaNote(a);note.hidden=!note.textContent;}
  for(const kind of ['audio','video']){
@@ -5212,7 +5239,7 @@ async function r69Offer(a,restart){const pc=a.pc;const offer=await pc.createOffe
 function r69State(c,a){if(c.call!==a||!a.pc)return;const pc=a.pc,s=pc.connectionState,i=pc.iceConnectionState;if(s==='connected'){a.lostAt=0;a.recoveryAt=Date.now();a.everConnected=true;r65CallStatus(c,a,r65T('Conectado','Connected'),'connected');r68Tune(a);r705AlignScreen(c,a,pc);r68ShareButtons(a);if(c.contact?.channel==='care')r704GroupPoll(c,a);return;}r68ShareButtons(a);if(s==='closed')return;if(s==='failed'||s==='disconnected'||i==='failed'||i==='disconnected'){a.lostAt=a.lostAt||Date.now();r65CallStatus(c,a,r65T('Conexión interrumpida. Recuperando…','Connection interrupted. Recovering…'),'recover');}else if(!a.lostAt)r65CallStatus(c,a,r65T('Conectando audio y vídeo…','Connecting audio and video…'),'connecting');}
 async function r69Recover(c,a){const pc=a.pc;if(!pc||c.call!==a||!a.accepted)return;const now=Date.now(),connected=pc.connectionState==='connected';if(connected&&!a.restartRequested)return;const delay=a.lostAt?5000:35000;if(!a.restartRequested&&now-(a.lostAt||a.recoveryAt)<delay)return;if(now-a.recoveryAt<8000)return;if(a.generation>=3){r65CallStatus(c,a,r65T('No se recuperó la conexión. Revisa la red o vuelve a llamar.','Could not recover connection. Check network or call again.'),'recover');return;}if(!a.caller){if(a.requestedGeneration===a.generation)return;a.requestedGeneration=a.generation;r65Signal(a,'restart',{});return;}if(a.out.length)return;if(pc.signalingState==='have-local-offer')await pc.setLocalDescription({type:'rollback'});if(pc.signalingState!=='stable')return;a.generation++;a.ice=[];a.restartRequested=false;a.recoveryAt=now;a.lostAt=0;r65CallStatus(c,a,r65T('Reconectando sin colgar…','Reconnecting without hanging up…'),'recover');try{await r69Offer(a,true);}catch(e){a.generation--;a.out=a.out.filter(x=>(x.data.generation??0)<=a.generation);throw e;}}
 async function r69Ice(a,d){const {generation,...ice}=d;try{await a.pc.addIceCandidate(ice);}catch(e){a.iceErrors=(a.iceErrors||0)+1;console.warn('Mi Mundo TEA ICE:',e.name||'Error');}}
-async function r65SetupPeer(c,a){if(a.pc){if(a.caller&&!a.offerQueued)await r69Offer(a,false);return;}a.generation=0;a.remoteGeneration=-1;a.recoveryAt=Date.now();const pc=new RTCPeerConnection({iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]});a.pc=pc;if(a.caller){for(const kind of ['audio','video']){const track=a.stream.getTracks().find(t=>t.kind===kind);pc.addTransceiver(track||kind,{direction:'sendrecv',streams:track?[a.stream]:[]});}}if(a.caller)r68Control(c,a,pc.createDataChannel('mimundo-control-r68',{ordered:true}));else pc.ondatachannel=e=>{if(e.channel.label==='mimundo-control-r68')r68Control(c,a,e.channel);else e.channel.close();};pc.onicecandidate=e=>{if(e.candidate&&c.call===a){const d=e.candidate.toJSON(),ufrag=d.usernameFragment||e.candidate.usernameFragment;if(ufrag&&pc.localDescription?.sdp&&!pc.localDescription.sdp.includes('a=ice-ufrag:'+ufrag))return;r65Signal(a,'ice',d);}};pc.oniceconnectionstatechange=()=>r69State(c,a);pc.ontrack=e=>{if(c.call!==a||!r65Live(c))return;if(!a.remote)a.remote=new MediaStream();if(!a.remote.getTracks().some(t=>t.id===e.track.id))a.remote.addTrack(e.track);e.track.onunmute=()=>r68AttachRemote(a);r68AttachRemote(a);};pc.onconnectionstatechange=()=>r69State(c,a);if(a.caller)await r69Offer(a,false);}
+async function r65SetupPeer(c,a){if(a.pc){if(a.caller&&!a.offerQueued)await r69Offer(a,false);return;}a.generation=0;a.remoteGeneration=-1;a.recoveryAt=Date.now();const pc=new RTCPeerConnection({iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]});a.pc=pc;if(a.caller){for(const kind of ['audio','video']){const track=a.stream.getTracks().find(t=>t.kind===kind&&r705TrackLive(t));pc.addTransceiver(track||kind,{direction:'sendrecv',streams:track?[a.stream]:[]});}}if(a.caller)r68Control(c,a,pc.createDataChannel('mimundo-control-r68',{ordered:true}));else pc.ondatachannel=e=>{if(e.channel.label==='mimundo-control-r68')r68Control(c,a,e.channel);else e.channel.close();};pc.onicecandidate=e=>{if(e.candidate&&c.call===a){const d=e.candidate.toJSON(),ufrag=d.usernameFragment||e.candidate.usernameFragment;if(ufrag&&pc.localDescription?.sdp&&!pc.localDescription.sdp.includes('a=ice-ufrag:'+ufrag))return;r65Signal(a,'ice',d);}};pc.oniceconnectionstatechange=()=>r69State(c,a);pc.ontrack=e=>{if(c.call!==a||!r65Live(c))return;if(!a.remote)a.remote=new MediaStream();if(!a.remote.getTracks().some(t=>t.id===e.track.id))a.remote.addTrack(e.track);e.track.onunmute=()=>r68AttachRemote(a);r68AttachRemote(a);};pc.onconnectionstatechange=()=>r69State(c,a);if(a.caller)await r69Offer(a,false);}
 // R69: one private Supabase Realtime connection per accepted consultation.
 // R70: all server API calls go directly to Supabase.
 const R69_EDGE='https://qvsnuhtvgaxbqvncrgzw.supabase.co/functions/v1/mimundotea';
@@ -5249,7 +5276,7 @@ async function r65PollCall(c){const a=c.call;if(!a||c.pollBusy)return;if(a.group
  if(!a.accepted){r65CallStatus(c,a,r65T('Aceptada. Conectando audio y vídeo…','Accepted. Connecting audio and video…'),'connecting');await r65SetupPeer(c,a);a.accepted=true;a.chatDirty=true;}
  if(!r65Live(c)||c.call!==a)return;
  const d=await a.live.list(a.after);if(c.call!==a)return;if(d.closed){r65End(c,true);return;}
- for(const s of d.signals){if(c.call!==a)return;if(s.kind==='chat'){a.chatDirty=true;a.after=s.seq;continue;}const gen=s.data.generation??0;if(s.kind==='restart'){if(a.caller&&gen===a.generation)a.restartRequested=true;}else if(s.kind==='offer'||s.kind==='answer'){if(gen>=a.generation){if(s.kind==='offer'){a.generation=gen;a.out=a.out.filter(x=>(x.data.generation??0)>=gen);a.recoveryAt=Date.now();a.lostAt=0;a.ice=a.ice.filter(i=>(i.generation??0)===gen);}const {generation,...desc}=s.data;await a.pc.setRemoteDescription(desc);a.remoteGeneration=gen;for(const ice of a.ice.filter(i=>(i.generation??0)===gen))await r69Ice(a,ice);a.ice=a.ice.filter(i=>(i.generation??0)>gen);if(s.kind==='offer'){for(const tx of a.pc.getTransceivers()){const kind=tx.receiver.track.kind;const track=kind==='video'&&a.shareStream?a.shareStream.getVideoTracks()[0]:a.stream.getTracks().find(t=>t.kind===kind);tx.direction='sendrecv';if(track){await tx.sender.replaceTrack(track);if(tx.sender.setStreams)tx.sender.setStreams(a.stream);}}const ans=await a.pc.createAnswer();await a.pc.setLocalDescription(ans);r65Signal(a,'answer',{type:'answer',sdp:a.pc.localDescription.sdp});}}}else if(s.kind==='ice'&&gen>=a.generation){if(a.remoteGeneration===gen)await r69Ice(a,s.data);else a.ice.push(s.data);}a.after=s.seq;}
+ for(const s of d.signals){if(c.call!==a)return;if(s.kind==='chat'){a.chatDirty=true;a.after=s.seq;continue;}const gen=s.data.generation??0;if(s.kind==='restart'){if(a.caller&&gen===a.generation)a.restartRequested=true;}else if(s.kind==='offer'||s.kind==='answer'){if(gen>=a.generation){if(s.kind==='offer'){a.generation=gen;a.out=a.out.filter(x=>(x.data.generation??0)>=gen);a.recoveryAt=Date.now();a.lostAt=0;a.ice=a.ice.filter(i=>(i.generation??0)===gen);}const {generation,...desc}=s.data;await a.pc.setRemoteDescription(desc);a.remoteGeneration=gen;for(const ice of a.ice.filter(i=>(i.generation??0)===gen))await r69Ice(a,ice);a.ice=a.ice.filter(i=>(i.generation??0)>gen);if(s.kind==='offer'){for(const tx of a.pc.getTransceivers()){const kind=tx.receiver.track.kind;const track=kind==='video'&&a.shareStream?a.shareStream.getVideoTracks()[0]:a.stream.getTracks().find(t=>t.kind===kind&&r705TrackLive(t));tx.direction='sendrecv';if(track){await tx.sender.replaceTrack(track);if(tx.sender.setStreams)tx.sender.setStreams(a.stream);}}const ans=await a.pc.createAnswer();await a.pc.setLocalDescription(ans);r65Signal(a,'answer',{type:'answer',sdp:a.pc.localDescription.sdp});}}}else if(s.kind==='ice'&&gen>=a.generation){if(a.remoteGeneration===gen)await r69Ice(a,s.data);else a.ice.push(s.data);}a.after=s.seq;}
  // Offer/answer must precede ICE candidates; a stable clientId makes retries idempotent.
  a.out.sort((x,y)=>Number(x.kind==='ice')-Number(y.kind==='ice'));while(a.out.length&&r65Live(c)&&c.call===a){const s=a.out[0];try{await a.live.send(s);}catch(e){if(e.message!=='MMT_STATE'||!['ice','restart'].includes(s.kind))throw e;}if(c.call!==a)return;const i=a.out.indexOf(s);if(i>=0)a.out.splice(i,1);}
  if(a.chatDirty||Date.now()-(a.lastChat||0)>20000){a.chatDirty=false;a.lastChat=Date.now();void r65Read(c);}
@@ -5259,7 +5286,7 @@ async function r65CheckIncoming(force=false){if(!r66CanReceive()||r65InboxBusy||
 function r65Badge(){const b=document.querySelector('[data-r65-open=care]');if(!b)return;const n=(r65Inbox||[]).filter(x=>x.status==='ringing'&&x.to===r42Session?.user?.id).length;b.classList.toggle('r65-alert',n>0);b.setAttribute('aria-label',n?r65T('Comunicación: llamada entrante','Communication: incoming call'):r65T('Comunicación y soporte','Communication and support'));const old=b.querySelector('.r65-ringbadge');if(old)old.remove();if(n){const p=document.createElement('small');p.className='r65-ringbadge';p.textContent=r65T('Llamada entrante','Incoming call');b.append(p);}}
 async function r65Loop(c){if(!r65Live(c)){if(r65Chat===c)r65Clear();return;}if(c.loopBusy)return;c.loopBusy=true;clearTimeout(c.timer);try{if(c.call)await r65PollCall(c);else if(!document.hidden){await r65CheckIncoming();await r65Read(c);if(++c.ticks%6===0)await r65Contacts(c,true);}}finally{c.loopBusy=false;clearTimeout(c.timer);if(r65Live(c))c.timer=setTimeout(()=>r65Loop(c),c.call?(c.call.groupGuest?4000:Date.now()-(c.call.liveErrorAt||0)<5000?3000:c.call.liveWake?35:c.call.pc?.connectionState==='connected'?(c.call.live?.joined()?5000:1800):900):6500);}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-r65-open]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();r710OpenCalls(null,b.dataset.r65Open||'care');},true);
-document.addEventListener('close',e=>{if(e.target.id==='modal'&&r65Chat&&!r65Chat.docked&&!e.target.open)r65Clear();},true);
+document.addEventListener('close',e=>{if(e.target.id==='modal'&&!e.target.open){if(r65Chat&&!r65Chat.docked)r65Clear();e.target.classList.remove('r718-tele');}},true);
 window.addEventListener('pagehide',()=>{if(r65Chat)r65End(r65Chat,true);});
 // Incoming polling outside the conversation is limited to the adult account dashboard.
 setInterval(()=>{if(r66CanReceive()&&!r65Chat?.call)r65CheckIncoming();},7000);
@@ -5277,7 +5304,7 @@ function r66Contact(l){return {channel:'care',linkId:l.id,peer:l.other,alias:l.a
 function r66Kick(c){clearTimeout(c.timer);if(c.loopBusy){c.timer=setTimeout(()=>r66Kick(c),150);return;}r65Loop(c);}
 function r66DockCall(c){return r705DockCall(c,r705BoardProfile(c));}
 function r66Undock(c){return r705ReturnCall(c);}
-function r66Header(){const right=$('.topright');if(!right)return;let b=$('#r66DirectHeader');const u=r42Session?.user;if(!u||u.role==='admin'||screen==='access'){b?.remove();return;}if(!b){b=document.createElement('button');b.id='r66DirectHeader';b.className='outline';b.type='button';b.textContent='☎';b.setAttribute('aria-label',r42T('Teleasistencia directa','Direct teleassistance'));b.onclick=()=>{if(r65Chat?.call){toast(r42T('La llamada está activa.','Call is active.'));return;}r710OpenCalls(null,'care');};right.prepend(b);}}
+function r66Header(){const right=$('.topright');if(!right)return;let b=$('#r66DirectHeader');const u=r42Session?.user;if(!u||u.role==='admin'||screen==='access'){b?.remove();return;}if(!b){b=document.createElement('button');b.id='r66DirectHeader';b.className='outline';b.type='button';b.textContent='☎';b.setAttribute('aria-label',r42T('Teleasistencia directa','Direct teleassistance'));b.onclick=()=>r710OpenCalls(null,'care');right.prepend(b);}}
 function r66CanReceive(){return !!r42Session?.user&&['caregiver','professional','admin','assistant','technician'].includes(r42Session.user.role);}
 function r66Ring(){r704ShowRing();}
 var r67NoticeId='',r67NativeReady=false,r67NoticeBusy=false,r67LastAction='',r67NoticeOpt=false;
@@ -5325,7 +5352,7 @@ R30_MANUAL_EN.push(["R70.3 · Direct Supabase","Accounts, scheduling, reports an
 
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-r714-diagnostics]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const session=r42Session;if(session?.user?.role!=='technician'||!r714Perm(session.user,'diagnostics'))return;const t=r42T;modal(t('Diagnóstico técnico','Technical diagnostics'),`<section class="panel"><p>${t('Versión','Version')}: ${esc(VERSION)}</p><p>${t('Plataforma','Platform')}: ${window.AndroidVoice?.platform==='windows'?'Windows':window.AndroidVoice?'Android':'Web'}</p><p>${t('Conexión local','Local connection')}: ${navigator.onLine?t('En línea','Online'):t('Sin conexión','Offline')}</p><p>${t('Pantalla','Screen')}: ${window.innerWidth} × ${window.innerHeight}</p><p>${t('WebRTC disponible','WebRTC available')}: ${typeof RTCPeerConnection==='function'?'✓':'—'}</p><p id="r714Diag" role="status">${t('Comprobando servidor…','Checking server…')}</p></section>`);const start=Date.now();try{await r42Api('me');if(session===r42Session&&$('#r714Diag'))$('#r714Diag').textContent=t('Servidor y sesión correctos','Server and session OK')+' · '+(Date.now()-start)+' ms';}catch(e){if(session===r42Session&&$('#r714Diag'))$('#r714Diag').textContent=t('Error de conexión o sesión','Connection or session error')+' · '+r42Error(e.message);}},true);
 
-// R70.18: adult/access-only update action, no interruption during child activities.
+// R70.20: adult/access-only update action, no interruption during child activities.
 function r716MountUpdate(){
  if(!['access','adult'].includes(screen)||role==='child')return;
  const panel=document.createElement('section');panel.className='panel r716-update';panel.setAttribute('data-r30-preserve','');
@@ -5706,7 +5733,7 @@ function r704MediaIndicators(a) {
   const audio=a.stream.getAudioTracks().filter(t=>t.readyState==='live'),video=a.stream.getVideoTracks().filter(t=>t.readyState==='live');
   const micOn=audio.some(t=>t.enabled),camOn=video.some(t=>t.enabled);
   const mic=$('#r704MicChip'),cam=$('#r704CamChip');
-  if(mic){mic.dataset.on=String(micOn);mic.textContent=micOn?r65T('Micrófono activo','Mic on'):audio.length?r65T('Micrófono silenciado','Mic muted'):r65T('Sin micrófono','No microphone');}
+  if(mic){mic.dataset.on=String(micOn);mic.textContent=a.micMuted?r65T('Micrófono silenciado','Mic muted'):micOn?r65T('Micrófono activo','Mic on'):a.micSwitch||a.mediaPending||a.retrying?r65T('Activando micrófono…','Starting microphone…'):r65T('Sin micrófono','No microphone');}
   if(cam){cam.dataset.on=String(camOn||!!a.shareStream);cam.textContent=a.shareStream?r65T('Compartiendo','Sharing'):camOn?r65T('Cámara activa','Camera on'):a.mode==='audio'?r65T('Solo audio','Audio only'):video.length?r65T('Cámara apagada','Camera off'):r65T('Sin cámara','No camera');}
   $('#r65Local')?.closest('.r704-media')?.classList.toggle('r704-has-video',camOn||!!a.shareStream);
 }
@@ -5850,7 +5877,7 @@ function r704MountCall(c,a) {
   for(const p of a.groupPeers?.values()||[])r704AttachPeer(c,a,p);
   a.stream.getTracks().forEach(track=>track.onended=()=>r67UpdateMedia(a));
   r68AttachRemote(a);r67UpdateMedia(a);r68ShareButtons(a);
-  r704RenderStage(a);r704DrawPeople(c,a);r705RemoteBoards(c,a);r704Phase(a,a.phase||'prepare');r684SetView(c,a,a.expandedView);
+  r704RenderStage(a);r704DrawPeople(c,a);r705RemoteBoards(c,a);r704Phase(a,a.phase||'prepare');r684SetView(c,a,a.expandedView);r720ResumeIfRequested(c,a);
   if(!a.uiTimer)a.uiTimer=setInterval(()=>{if(c.call===a)r704Clock(a);},1000);
 }
 
@@ -5902,19 +5929,42 @@ function r711AudioTracks(a){
   }
   return Array.from(tracks).filter(r705TrackLive);
 }
-function r705ApplyMic(a){for(const track of r711AudioTracks(a))track.enabled=!a.micMuted;}
-// Dedicated touch path: no generic async loader; touch completion and keyboard/mouse click.
+// R70.20: local privacy switch. Stop the actual capture, then disconnect the
+// outgoing audio senders. A stopped track cannot start sending on renegotiation.
+function r705ApplyMic(a){
+  if(!a.micMuted){for(const track of r711AudioTracks(a))track.enabled=true;return;}
+  for(const track of r711AudioTracks(a)){track.enabled=false;track.stop();}
+  for(const track of a.stream.getAudioTracks())a.stream.removeTrack(track);
+  const senders=[];
+  for(const pc of r704Peers(a)){
+    if(pc.signalingState==='closed'||pc.connectionState==='closed')continue;
+    try{for(const sender of pc.getSenders())if(sender.track?.kind==='audio')senders.push(sender);}catch(_){}
+  }
+  if(senders.length){
+    const previous=a.micDetach;
+    const pending=Promise.resolve(previous).catch(()=>{}).then(()=>Promise.allSettled(senders.map(sender=>Promise.resolve().then(()=>sender.replaceTrack(null)))));
+    a.micDetach=pending;pending.finally(()=>{if(a.micDetach===pending)a.micDetach=null;});
+  }
+}
+// Native WebView may deliver pointer events without a synthetic click, or both.
+// Handle a single completed gesture, with a touch fallback and keyboard click.
 function r711BindMic(b,c,getCall){
-  b.dataset.r711Mic='true';let start=null,lastTouch=-Infinity;
-  const activate=()=>{const a=getCall();if(!a)return;void r705ToggleMic(c,a).catch(()=>{toast(r65T('No se pudo cambiar el micrófono. Revisa el permiso de audio.','Could not change the microphone. Check audio permission.'));});};
-  const begin=(id,x,y)=>{start={id,x,y};};
-  const finish=(id,x,y,e)=>{const p=start;start=null;if(!p||p.id!==id||Math.hypot(x-p.x,y-p.y)>14)return;const r=b.getBoundingClientRect();if(x<r.left||x>r.right||y<r.top||y>r.bottom)return;lastTouch=performance.now();if(e.cancelable)e.preventDefault();e.stopPropagation();activate();};
-  // touchend (not pointerup) is cancelable before the synthetic mouse click.
-  // Updating the layout on pointerup alone can retarget that click to Hang up.
-  b.addEventListener('touchstart',e=>{if(e.touches.length===1){const p=e.changedTouches[0];begin(p.identifier,p.clientX,p.clientY);}else start=null;},{passive:true});
-  b.addEventListener('touchend',e=>{const p=Array.from(e.changedTouches).find(x=>x.identifier===start?.id);if(p)finish(p.identifier,p.clientX,p.clientY,e);},{passive:false});
+  b.dataset.r711Mic='true';let start=null,handled=false,lastTouch=-Infinity;
+  const activate=()=>{const a=getCall();if(!a)return;void r705ToggleMic(c,a).catch(()=>toast(r65T('No se pudo cambiar el micrófono. Revisa el permiso de audio.','Could not change the microphone. Check audio permission.')));};
+  const begin=(x,y)=>{start={x,y};handled=false;};
+  const finish=(x,y,e)=>{
+    if(handled){if(e.cancelable)e.preventDefault();e.stopPropagation();return;}
+    const p=start;start=null;if(!p||Math.hypot(x-p.x,y-p.y)>18)return;
+    const r=b.getBoundingClientRect();if(x<r.left-4||x>r.right+4||y<r.top-4||y>r.bottom+4)return;
+    handled=true;lastTouch=performance.now();if(e.cancelable)e.preventDefault();e.stopPropagation();activate();
+  };
+  b.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&e.isPrimary!==false)begin(e.clientX,e.clientY);},true);
+  b.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'&&e.isPrimary!==false)finish(e.clientX,e.clientY,e);},true);
+  b.addEventListener('pointercancel',()=>{start=null;});
+  b.addEventListener('touchstart',e=>{if(e.touches.length===1){const p=e.changedTouches[0];begin(p.clientX,p.clientY);}else start=null;},{passive:true});
+  b.addEventListener('touchend',e=>{const p=e.changedTouches[0];if(p)finish(p.clientX,p.clientY,e);},{passive:false,capture:true});
   b.addEventListener('touchcancel',()=>{start=null;});
-  b.addEventListener('click',e=>{e.stopPropagation();if(e.detail!==0&&performance.now()-lastTouch<700)return;activate();});
+  b.addEventListener('click',e=>{e.stopPropagation();if(performance.now()-lastTouch<750&&(e.detail!==0||e.sourceCapabilities?.firesTouchEvents)){e.preventDefault();return;}activate();},true);
 }
 function r711MicButton(id,c,getCall){const b=document.createElement('button');b.type='button';b.id=id;b.className='outline';b.append(r704Icon('mic'));b.dataset.r709Icon='mic';r711BindMic(b,c,getCall);return b;}
 function r705Senders(a,kind,connected=false){
@@ -5924,6 +5974,7 @@ function r705Senders(a,kind,connected=false){
   });
 }
 async function r705Swap(a,kind,track,needLive=false){
+  if(kind==='audio'&&track){while(a.micDetach)await a.micDetach;if(a.micMuted||!r705TrackLive(track))return;}
   const entries=r705Senders(a,kind).map(({pc,sender})=>({pc,sender,previous:sender.track||null}));
   if(needLive&&!entries.some(x=>x.pc.connectionState==='connected'))throw Error('SHARE_LINK');
   const replace=x=>Promise.resolve().then(()=>x.sender.replaceTrack(track));
@@ -5934,44 +5985,49 @@ async function r705Swap(a,kind,track,needLive=false){
     throw failed.reason;
   }
 }
+function r720ResumeIfRequested(c,a){
+  if(!r705Alive(c,a)||a.micMuted||!a.micResumeRequested||a.mediaPending||a.retrying||a.micSwitch)return;
+  a.micResumeRequested=false;
+  if(!r711AudioTracks(a).length)void r705ChangeMic(c,a,a.micDeviceId||'').catch(()=>{});
+}
 function r705RefreshMic(c,a){
   if(!r705Alive(c,a))return;
-  r705ApplyMic(a);r67UpdateMedia(a);
+  r705ApplyMic(a);r67UpdateMedia(a);r720ResumeIfRequested(c,a);
 }
 async function r705ToggleMic(c,a){
   if(!r705Alive(c,a))return;
-  const live=r711AudioTracks(a);
-  if(live.length||a.mediaPending||a.micSwitch||a.retrying){
-    a.micMuted=!a.micMuted;
-    r705RefreshMic(c,a);return;
-  }
-  // No live source: explicit activation requests permission again.
-  a.micMuted=false;r705RefreshMic(c,a);
-  await r705ChangeMic(c,a,'',false);
+  if(a.micMuted||(!r711AudioTracks(a).length&&!a.mediaPending&&!a.retrying&&!a.micSwitch)){
+    a.micMuted=false;a.micResumeRequested=true;
+  }else{a.micMuted=true;a.micResumeRequested=false;}
+  r705RefreshMic(c,a);
 }
 async function r705ChangeMic(c,a,deviceId='',activate=false){
-  if(!r705Alive(c,a)||a.micSwitch||a.retrying||a.mediaPending)return;
-  a.micSwitch=true;
+  if(!r705Alive(c,a))return;
+  a.micDeviceId=deviceId;
+  if(a.micMuted&&!activate)return;
+  if(a.micSwitch||a.retrying||a.mediaPending)return;
+  if(activate)a.micMuted=false;
+  a.micResumeRequested=false;a.micSwitch=true;
   const picker=$('#r68Mic');if(picker)picker.disabled=true;
   r67UpdateMedia(a);
   let part;
   try{
+    while(a.micDetach)await a.micDetach;
+    if(!r705Alive(c,a)||a.micMuted)return;
     part=await r67Capture('audio',deviceId);
     const next=part?.getAudioTracks().find(r705TrackLive);
     if(!next)throw Error('MIC_CAPTURE');
-    if(!r705Alive(c,a))return;
-    if(activate)a.micMuted=false;
-    next.enabled=!a.micMuted;a.micCandidate=next;
+    if(!r705Alive(c,a)||a.micMuted)return;
+    next.enabled=true;a.micCandidate=next;
     await r705Swap(a,'audio',next);
-    if(!r705Alive(c,a))return;
+    if(!r705Alive(c,a)||a.micMuted||!r705TrackLive(next))return;
     const old=a.stream.getAudioTracks();
     for(const track of old){a.stream.removeTrack(track);track.stop();}
     a.stream.addTrack(next);part.removeTrack(next);
-    next.enabled=!a.micMuted;
     next.onended=()=>{if(r705Alive(c,a))r67UpdateMedia(a);};
     r68Devices(a);
   }catch(_){
-    if(r705Alive(c,a))toast(r65T('No se pudo activar este micrófono. Revisa el permiso y el dispositivo.','Cannot start this microphone. Check permission and your device.'));
+    if(r705Alive(c,a)&&!a.micMuted)toast(r65T('No se pudo activar este micrófono. Revisa el permiso y el dispositivo.','Cannot start this microphone. Check permission and your device.'));
   }finally{
     part?.getTracks().forEach(track=>track.stop());
     a.micCandidate=null;a.micSwitch=false;if(picker)picker.disabled=false;

@@ -1451,7 +1451,7 @@ document.addEventListener('input', e => {
     });
     $('#r26ManualCount').textContent = count ? count + (r30Lang === 'en' ? ' topics' : ' temas') : (r30Lang === 'en' ? 'No matches. Try another word.' : 'No hay coincidencias. Prueba otra palabra.');
 });
-const VERSION = '1.0.13 R70.20', KEY = 'mimundo-tea-v1', $ = s => document.querySelector(s), esc = v => String(v !== null && v !== void 0 ? v : '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8), today = () => new Date().toLocaleDateString('en-CA'), clone = x => JSON.parse(JSON.stringify(x));
+const VERSION = '1.0.13 R70.21', KEY = 'mimundo-tea-v1', $ = s => document.querySelector(s), esc = v => String(v !== null && v !== void 0 ? v : '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8), today = () => new Date().toLocaleDateString('en-CA'), clone = x => JSON.parse(JSON.stringify(x));
 const groups = { 'Expresarme': '👤|Yo;💬|Quiero;🙅|No quiero;✅|Sí;❌|No;🤚|Ayuda;🔁|Otra vez;⏳|Esperar;🛑|Parar;🙋|Mi turno;👉|Eso;❓|No entiendo;👋|Hola;🙏|Gracias;🗣️|Escúchame;👍|Me gusta;👎|No me gusta;🆓|Elegir', 'Necesidades': '💧|Agua;🍽️|Tengo hambre;🚽|Baño;😴|Descansar;🧥|Tengo frío;☀️|Tengo calor;🩹|Me duele;🔇|Silencio;🫂|Un abrazo;🧍|Espacio;🎧|Audífonos;🪥|Lavar dientes;🧼|Lavar manos;🛁|Ducha;💊|Necesito a un adulto', 'Comida': '🍎|Manzana;🍌|Plátano;🍞|Pan;🥛|Leche;🍚|Arroz;🍗|Pollo;🥣|Sopa;🍝|Fideos;🥕|Zanahoria;🧃|Jugo;🥚|Huevo;🍓|Frutilla', 'Personas y lugares': '🏠|Casa;🏫|Colegio;👩|Mamá;👨|Papá;🧑|Cuidador;👩‍🏫|Profe;🧑‍⚕️|Profesional;🧒|Amigo;🛒|Tienda;🌳|Parque;🚌|Bus;🏥|Centro de salud', 'Actividades': '🎮|Jugar;📚|Leer;🎨|Dibujar;🎵|Música;🚶|Caminar;🧱|Construir;📺|Ver un video;⚽|Pelota;🧩|Rompecabezas;🛏️|Dormir;🎒|Preparar mochila', 'Emociones': '😊|Feliz;😢|Triste;😠|Enojado;😟|Preocupado;😨|Asustado;😌|Tranquilo;😵‍💫|Abrumado;😕|Confundido;😴|Cansado;🤔|No sé' };
 
 // R53: curated offline visual vocabulary. Prior IDs remain stable.
@@ -4623,7 +4623,7 @@ save();
 render();
 refreshNativeVoices();
 if (!window.AndroidVoice && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol))
-    navigator.serviceWorker.register('./sw.js?r=70.20').catch(() => { });
+    navigator.serviceWorker.register('./sw.js?r=70.21').catch(() => { });
 r14Init();
 function r25Unavailable(id, code) {
     if (!r25Active || r25Active.id !== id || r25Active.profile !== P().id || !r18Id.test(id) || !(r19Child() || r18Adult()))
@@ -5192,7 +5192,26 @@ async function r65Send(c){if(c.callOnly||!r65Live(c)||!c.contact||c.busy)return;
 async function r65Download(c,id){if(!r65Live(c)||!c.contact)return;const serial=c.serial;try{const d=await r67Api('chatFileGet',{...r65Scope(c),id}),a=d.attachment;if(!r65Live(c)||serial!==c.serial)return;const ext={'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png'}[a.mime],prefix='data:'+a.mime+';base64,';if(!ext||!a.data.startsWith(prefix)||a.data.length>2000050)throw Error('FILE_INVALID');const b64=a.data.slice(prefix.length),name='MiMundoTEA_'+String(a.name).replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9áéíóúñÁÉÍÓÚÑ_-]/g,'_').slice(0,80)+'.'+ext;if(typeof window.AndroidVoice?.saveChatFile==='function'){await window.AndroidVoice.saveChatFile(name,a.mime,b64);return;}const url=URL.createObjectURL(new Blob([Uint8Array.from(atob(b64),x=>x.charCodeAt(0))],{type:a.mime}));const link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch(e){r65Status(c,r65Error(e));}}
 // R68: media controls are peer-to-peer, not stored in Apps Script.
 async function r68Tune(a){for(const pc of r704Peers(a))for(const tx of pc.getTransceivers()){try{const sender=tx.sender;if(!sender.track)continue;const p=sender.getParameters();if(!p.encodings?.length)continue;const video=sender.track.kind==='video';for(const e of p.encodings){e.maxBitrate=video?(a.shareStream?1400000:900000):64000;if(video)e.maxFramerate=a.shareStream?20:24;}if(video)p.degradationPreference=a.shareStream?'maintain-resolution':'balanced';await sender.setParameters(p);}catch(_){}}}
-function r68AttachRemote(a){const audio=$('#r68RemoteAudio'),video=$('#r65Remote');if(!a.remote||!audio||!video)return;const at=a.remote.getAudioTracks(),vt=a.remote.getVideoTracks();if(at.length){if(!a.remoteAudio)a.remoteAudio=new MediaStream();for(const t of at)if(!a.remoteAudio.getTracks().some(x=>x.id===t.id))a.remoteAudio.addTrack(t);if(audio.srcObject!==a.remoteAudio)audio.srcObject=a.remoteAudio;audio.muted=false;audio.volume=1;audio.play().catch(()=>{const b=$('#r68Play');if(b)b.hidden=false;});}if(vt.length){if(!a.remoteVideo)a.remoteVideo=new MediaStream();for(const t of vt)if(!a.remoteVideo.getTracks().some(x=>x.id===t.id))a.remoteVideo.addTrack(t);if(video.srcObject!==a.remoteVideo)video.srcObject=a.remoteVideo;video.muted=true;video.play().catch(()=>{});}if(at.length||vt.length)$('#r65Call')?.classList.add('r67-has-remote');}
+// R70.21: playback is independent of microphone capture and remains recoverable
+// on WebViews which block autoplay or pause media when returning to the app.
+function r721PlayAudio(el,a){
+  if(!el?.srcObject?.getAudioTracks().some(t=>t.readyState==='live'))return Promise.resolve(false);
+  el.muted=false;el.volume=1;el.autoplay=true;el.playsInline=true;
+  try{return Promise.resolve(el.play()).then(()=>true,()=>false);}catch(_){return Promise.resolve(false);}
+}
+function r721ResumeAudio(a,manual=false){
+  if(r65Chat?.call!==a)return Promise.resolve(false);
+  const els=[...document.querySelectorAll('#r65Call audio')].filter(el=>el.srcObject?.getAudioTracks().some(t=>t.readyState==='live'));
+  return Promise.all(els.map(el=>r721PlayAudio(el,a))).then(results=>{
+    if(r65Chat?.call!==a)return false;
+    const ok=results.length>0&&results.every(Boolean),b=$('#r721Listen');if(b){b.dataset.audioBlocked=String(!ok);r709ActionLabel(b,r65T('Restaurar sonido recibido','Restore incoming sound'));}
+    if(manual&&!ok)toast(r65T(els.length?'No se pudo iniciar el audio recibido. Revisa el volumen multimedia y la salida de sonido.':'Todavía no hay una pista de audio remota.',els.length?'Incoming audio could not start. Check media volume and sound output.':'No remote audio track yet.'));
+    return ok;
+  });
+}
+function r68AttachRemote(a){const audio=$('#r68RemoteAudio'),video=$('#r65Remote');if(!a.remote||!audio||!video)return;const at=a.remote.getAudioTracks(),vt=a.remote.getVideoTracks();if(at.length){if(!a.remoteAudio)a.remoteAudio=new MediaStream();for(const t of at)if(!a.remoteAudio.getTracks().some(x=>x.id===t.id))a.remoteAudio.addTrack(t);if(audio.srcObject!==a.remoteAudio)audio.srcObject=a.remoteAudio;r721ResumeAudio(a);}if(vt.length){if(!a.remoteVideo)a.remoteVideo=new MediaStream();for(const t of vt)if(!a.remoteVideo.getTracks().some(x=>x.id===t.id))a.remoteVideo.addTrack(t);if(video.srcObject!==a.remoteVideo)video.srcObject=a.remoteVideo;video.muted=true;video.play().catch(()=>{});}if(at.length||vt.length)$('#r65Call')?.classList.add('r67-has-remote');}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&r65Chat?.call)r721ResumeAudio(r65Chat.call);});
+window.addEventListener('pageshow',()=>{if(r65Chat?.call)r721ResumeAudio(r65Chat.call);});
 function r68Control(c,a,ch){a.control=ch;r705BindBoard(c,a,ch,'direct',c.contact?.peer?.name||r65T('Participante','Participant'));}
 async function r68Mic(c,a,id){return r705ChangeMic(c,a,id);}
 async function r68Devices(a){const sel=$('#r68Mic');if(!sel||!navigator.mediaDevices?.enumerateDevices)return;try{const devices=await navigator.mediaDevices.enumerateDevices();if(!sel.isConnected)return;const current=a.stream.getAudioTracks()[0]?.getSettings?.().deviceId||'';sel.replaceChildren(new Option(r65T('Micrófono predeterminado','Default microphone'),''));let i=0;for(const d of devices.filter(x=>x.kind==='audioinput'&&x.deviceId&&x.deviceId!=='default'))sel.append(new Option(d.label||r65T('Micrófono ','Microphone ')+(++i),d.deviceId));sel.value=current; if(sel.selectedIndex<0)sel.value='';}catch(_){}}
@@ -5204,8 +5223,7 @@ function r68Tools(c,a,box){
  const label=document.createElement('label');label.textContent=r65T('Seleccionar mi micrófono','Select my microphone');
  const mic=document.createElement('select');mic.id='r68Mic';mic.append(new Option(r65T('Micrófono predeterminado','Default microphone'),''));mic.onchange=()=>r68Mic(c,a,mic.value);
  label.append(mic);controls.append(label);
- const play=r65Btn(r65T('Activar audio remoto','Play remote audio'),()=>{for(const el of box.querySelectorAll('audio')){el.muted=false;el.volume=1;el.play().catch(()=>{});}});
- play.id='r68Play';controls.append(play);details.append(summary,controls);box.append(details);r68Devices(a);
+ details.append(summary,controls);box.append(details);r68Devices(a);
 }
 // R69: presentation only; never replace the peer connection or media tracks when resizing.
 document.addEventListener('cancel',e=>{const c=r65Chat;if(e.target.id==='modal'&&c?.call&&!c.docked&&c.call.expandedView){e.preventDefault();if(c.call.focusTile)r704Focus(c,c.call,null);else r684SetView(c,c.call,false);}},true);
@@ -5213,10 +5231,18 @@ function r684ResetView(){const modal=$('#modal');modal?.classList.remove('r684-c
 function r684SetView(c,a,expanded){if(!r65Live(c)||c.call!==a)return;a.expandedView=!!expanded;const modal=$('#modal');if(c.docked)r684ResetView();else{modal.classList.add('r684-call-view');modal.classList.toggle('r684-expanded',a.expandedView);}const b=$('#r684Expand');if(b){const active=!c.docked&&a.expandedView;r709ActionLabel(b,active?r65T('Restaurar vista','Restore view'):r65T('Ampliar pantalla','Enlarge view'));b.setAttribute('aria-pressed',String(active));}}
 function r65CallUi(c,a){r704MountCall(c,a);}
 function r65CallStatus(c,a,s,phase){if(!r65Live(c)||c.call!==a)return;a.statusText=s;if(phase)a.phase=phase;const el=$('#r65CallStatus');if(el&&el.textContent!==s)el.textContent=s;r704Phase(a,a.phase||'prepare');}
-async function r67Capture(kind,deviceId=''){if(!navigator.mediaDevices?.getUserMedia)return null;let expired=false,timer;const request=navigator.mediaDevices.getUserMedia(kind==='audio'?{audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,...(deviceId?{deviceId:{exact:deviceId}}:{})},video:false}:{audio:false,video:{width:{ideal:960,max:1280},height:{ideal:720,max:720},frameRate:{ideal:24,max:30},facingMode:'user'}});request.then(x=>{if(expired)x.getTracks().forEach(t=>t.stop());},()=>{});try{return await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{expired=true;reject(Error('MEDIA_TIMEOUT'));},12000);})]);}catch(e){return null;}finally{clearTimeout(timer);}}
+async function r67Capture(kind,deviceId=''){
+ if(!navigator.mediaDevices?.getUserMedia)return null;
+ const audioOpts={echoCancellation:true,noiseSuppression:true,autoGainControl:true,...(deviceId?{deviceId:{exact:deviceId}}:{})};
+ const capture=async constraints=>{let expired=false,timer;const request=navigator.mediaDevices.getUserMedia(constraints);request.then(x=>{if(expired)x.getTracks().forEach(t=>t.stop());},()=>{});try{return await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{expired=true;reject(Error('MEDIA_TIMEOUT'));},12000);})]);}finally{clearTimeout(timer);}};
+ try{return await capture(kind==='audio'?{audio:audioOpts,video:false}:{audio:false,video:{width:{ideal:960,max:1280},height:{ideal:720,max:720},frameRate:{ideal:24,max:30},facingMode:'user'}});}catch(e){
+  if(kind==='audio'&&['OverconstrainedError','NotSupportedError','NotReadableError','AbortError','TypeError'].includes(e.name))try{return await capture({audio:deviceId?{deviceId:{exact:deviceId}}:true,video:false});}catch(_){}
+  return null;
+ }
+}
 async function r65Media(c,mode){if(!window.RTCPeerConnection||!window.MediaStream)throw Error('MEDIA');const a=c.call,stream=new MediaStream();if(a)a.stream=stream;try{window.AndroidVoice?.closeVideo?.();window.AndroidVoice?.stop?.();}catch(_){}for(const kind of (mode==='video'?['audio','video']:['audio'])){if(kind==='audio'&&a?.micMuted)continue;const part=await r67Capture(kind);if(part)for(const t of part.getTracks()){if(t.kind==='audio'&&a?.micMuted){t.stop();continue;}stream.addTrack(t);}if(c.call!==a||!r65Live(c)){stream.getTracks().forEach(t=>t.stop());throw Error('AUTH');}}return stream;}
 function r67MediaNote(a){const missing=[];if(!a.micMuted&&!a.stream.getAudioTracks().some(t=>t.readyState==='live')&&!a.micSwitch&&!a.mediaPending)missing.push(r65T('micrófono','microphone'));if(a.mode==='video'&&!a.stream.getVideoTracks().some(t=>t.readyState==='live'))missing.push(r65T('cámara','camera'));return missing.length?r65T('Sin acceso a: ','Unavailable: ')+missing.join(', ')+r65T('. Puedes recibir medios y usar el chat. Reintenta cuando esté libre.','. You can receive media and use chat. Retry when available.'):'';}
-async function r67RetryMedia(c,a){if(a.retrying||a.micSwitch||a.mediaPending||c.call!==a)return;a.retrying=true;const b=$('#r67Retry');if(b)b.disabled=true;r67UpdateMedia(a);try{for(const kind of (a.mode==='video'?['audio','video']:['audio'])){if(kind==='audio'&&a.micMuted||a.stream.getTracks().some(t=>t.kind===kind&&t.readyState==='live'))continue;const part=await r67Capture(kind);if(!part)continue;if(c.call!==a){part.getTracks().forEach(t=>t.stop());return;}for(const track of part.getTracks()){try{if(kind==='audio'){if(a.micMuted){track.stop();continue;}track.enabled=true;a.micCandidate=track;}if(!(kind==='video'&&a.shareStream))await r704ReplaceTrack(a,kind,track);if(c.call!==a||kind==='audio'&&(a.micMuted||!r705TrackLive(track))){track.stop();continue;}a.stream.getTracks().filter(t=>t.kind===kind).forEach(t=>{t.stop();a.stream.removeTrack(t);});a.stream.addTrack(track);track.onended=()=>r67UpdateMedia(a);}catch(_){track.stop();}}}if(c.call===a){const local=$('#r65Local');if(local&&!a.shareStream){local.hidden=false;local.srcObject=a.stream;local.play().catch(()=>{});}r67UpdateMedia(a);}}finally{a.micCandidate=null;a.retrying=false;if(b)b.disabled=false;r705RefreshMic(c,a);}}
+async function r67RetryMedia(c,a){if(a.retrying||a.micSwitch||a.mediaPending||c.call!==a)return;a.retrying=true;const b=$('#r67Retry');if(b)b.disabled=true;r67UpdateMedia(a);try{for(const kind of (a.mode==='video'?['audio','video']:['audio'])){if(kind==='audio'&&a.micMuted||a.stream.getTracks().some(t=>t.kind===kind&&t.readyState==='live'))continue;const part=await r67Capture(kind);if(!part)continue;if(c.call!==a){part.getTracks().forEach(t=>t.stop());return;}for(const track of part.getTracks()){try{if(kind==='audio'){track.enabled=!a.micMuted;a.micCandidate=track;}if(!(kind==='video'&&a.shareStream))await r704ReplaceTrack(a,kind,track);if(c.call!==a||kind==='audio'&&!r705TrackLive(track)){track.stop();continue;}a.stream.getTracks().filter(t=>t.kind===kind).forEach(t=>{t.stop();a.stream.removeTrack(t);});a.stream.addTrack(track);if(kind==='audio')track.enabled=!a.micMuted;track.onended=()=>r67UpdateMedia(a);}catch(_){track.stop();}}}if(c.call===a){const local=$('#r65Local');if(local&&!a.shareStream){local.hidden=false;local.srcObject=a.stream;local.play().catch(()=>{});}r67UpdateMedia(a);}}finally{a.micCandidate=null;a.retrying=false;if(b)b.disabled=false;r705RefreshMic(c,a);}}
 function r67UpdateMedia(a){
  const t=r65T,note=$('#r67MediaNote');if(note){note.textContent=r67MediaNote(a);note.hidden=!note.textContent;}
  for(const kind of ['audio','video']){
@@ -5352,7 +5378,7 @@ R30_MANUAL_EN.push(["R70.3 · Direct Supabase","Accounts, scheduling, reports an
 
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-r714-diagnostics]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const session=r42Session;if(session?.user?.role!=='technician'||!r714Perm(session.user,'diagnostics'))return;const t=r42T;modal(t('Diagnóstico técnico','Technical diagnostics'),`<section class="panel"><p>${t('Versión','Version')}: ${esc(VERSION)}</p><p>${t('Plataforma','Platform')}: ${window.AndroidVoice?.platform==='windows'?'Windows':window.AndroidVoice?'Android':'Web'}</p><p>${t('Conexión local','Local connection')}: ${navigator.onLine?t('En línea','Online'):t('Sin conexión','Offline')}</p><p>${t('Pantalla','Screen')}: ${window.innerWidth} × ${window.innerHeight}</p><p>${t('WebRTC disponible','WebRTC available')}: ${typeof RTCPeerConnection==='function'?'✓':'—'}</p><p id="r714Diag" role="status">${t('Comprobando servidor…','Checking server…')}</p></section>`);const start=Date.now();try{await r42Api('me');if(session===r42Session&&$('#r714Diag'))$('#r714Diag').textContent=t('Servidor y sesión correctos','Server and session OK')+' · '+(Date.now()-start)+' ms';}catch(e){if(session===r42Session&&$('#r714Diag'))$('#r714Diag').textContent=t('Error de conexión o sesión','Connection or session error')+' · '+r42Error(e.message);}},true);
 
-// R70.20: adult/access-only update action, no interruption during child activities.
+// R70.21: adult/access-only update action, no interruption during child activities.
 function r716MountUpdate(){
  if(!['access','adult'].includes(screen)||role==='child')return;
  const panel=document.createElement('section');panel.className='panel r716-update';panel.setAttribute('data-r30-preserve','');
@@ -5611,6 +5637,7 @@ async function r704AcceptGuest(c,x) {
 }
 
 const r704Icons={
+  speaker:'<path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>',
   micOff:'<path d="M3 3l18 18M9 9v3a3 3 0 0 0 5 2m1-5V5a3 3 0 0 0-5-2M5 10v2a7 7 0 0 0 12 5m2-5v-2M12 19v3m-3 0h6"/>',
   cameraOff:'<path d="M3 3l18 18M3 7v10a1 1 0 0 0 1 1h11v-3M9 6h6v5l6-4v10l-3-2"/>',
   settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/>',
@@ -5667,7 +5694,7 @@ function r704AttachPeer(c,a,p) {
     stage.append(p.tile);
   }
   if(!p.audio?.isConnected){
-    p.audio=document.createElement('audio');p.audio.autoplay=true;p.audio.playsInline=true;p.audio.hidden=true;p.audio.className='r704-group-audio';box.append(p.audio);
+    p.audio=document.createElement('audio');p.audio.autoplay=true;p.audio.playsInline=true;p.audio.className='r704-group-audio r721-audio';box.append(p.audio);
   }
   const v=p.tile.querySelector('video'),tracks=p.stream.getVideoTracks();
   if(tracks.length){
@@ -5681,7 +5708,7 @@ function r704AttachPeer(c,a,p) {
     if(!p.audioStream)p.audioStream=new MediaStream();
     for(const t of audio)if(!p.audioStream.getTracks().includes(t))p.audioStream.addTrack(t);
     if(p.audio.srcObject!==p.audioStream)p.audio.srcObject=p.audioStream;
-    p.audio.play().catch(()=>{const b=$('#r68Play');if(b)b.hidden=false;});
+    r721ResumeAudio(a);
   }
   r704RenderStage(a);
 }
@@ -5827,7 +5854,7 @@ function r704MountCall(c,a) {
   const local=r704Tile(c,a,'local','r65Local',me.name,t('Tú','You')+' · '+r704Role(me.role),true);
   const v=local.querySelector('video');v.srcObject=a.shareStream||a.stream;v.play().catch(()=>{});
   stage.append(local);
-  const audio=document.createElement('audio');audio.id='r68RemoteAudio';audio.autoplay=true;audio.hidden=true;
+  const audio=document.createElement('audio');audio.id='r68RemoteAudio';audio.autoplay=true;audio.playsInline=true;audio.className='r721-audio';
   const note=document.createElement('p');note.id='r67MediaNote';note.setAttribute('role','status');
   const toolbar=document.createElement('div');toolbar.className='r704-toolbar';
   toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label',t('Controles de llamada','Call controls'));
@@ -5848,7 +5875,7 @@ function r704MountCall(c,a) {
   people.setAttribute('aria-controls','r704People');
   if(!a.groupGuest&&c.contact?.channel==='care')toolbar.append(r704Action('r705OpenBoard','board',t('Tablero infantil','Child board'),()=>r705OpenBoard(c)));
   if(c.contact?.channel==='support'&&r714Settings(c.session.user))toolbar.append(r704Action('r709SupportAction','settings',t('Asistencia de configuración','Configuration assistance'),()=>r708SupportPanel(c,a)));
-  toolbar.append(share,people,r704Action('r704Hang','hang',t('Colgar','Hang up'),()=>r65End(c,true),'danger'));
+  toolbar.append(r704Action('r721Listen','speaker',t('Restaurar sonido recibido','Restore incoming sound'),()=>r721ResumeAudio(a,true)),share,people,r704Action('r704Hang','hang',t('Colgar','Hang up'),()=>r65End(c,true),'danger'));
   const sharePanel=document.createElement('section');sharePanel.id='r704Share';sharePanel.className='r704-panel';sharePanel.hidden=!a.shareOpen;
   const shareTitle=document.createElement('h3');shareTitle.textContent=t('Compartir durante la llamada','Share during the call');sharePanel.append(shareTitle);
   const choices=document.createElement('div');choices.id='r705ShareChoices';sharePanel.append(choices);
@@ -5929,42 +5956,28 @@ function r711AudioTracks(a){
   }
   return Array.from(tracks).filter(r705TrackLive);
 }
-// R70.20: local privacy switch. Stop the actual capture, then disconnect the
-// outgoing audio senders. A stopped track cannot start sending on renegotiation.
+// R70.21: mute only the outgoing tracks. Keep the capture and negotiated
+// sender alive to avoid changing Android/EMUI's communication audio route.
+// No remote playback track is touched by this function.
 function r705ApplyMic(a){
-  if(!a.micMuted){for(const track of r711AudioTracks(a))track.enabled=true;return;}
-  for(const track of r711AudioTracks(a)){track.enabled=false;track.stop();}
-  for(const track of a.stream.getAudioTracks())a.stream.removeTrack(track);
-  const senders=[];
-  for(const pc of r704Peers(a)){
-    if(pc.signalingState==='closed'||pc.connectionState==='closed')continue;
-    try{for(const sender of pc.getSenders())if(sender.track?.kind==='audio')senders.push(sender);}catch(_){}
-  }
-  if(senders.length){
-    const previous=a.micDetach;
-    const pending=Promise.resolve(previous).catch(()=>{}).then(()=>Promise.allSettled(senders.map(sender=>Promise.resolve().then(()=>sender.replaceTrack(null)))));
-    a.micDetach=pending;pending.finally(()=>{if(a.micDetach===pending)a.micDetach=null;});
-  }
+  for(const track of r711AudioTracks(a))track.enabled=!a.micMuted;
 }
-// Native WebView may deliver pointer events without a synthetic click, or both.
-// Handle a single completed gesture, with a touch fallback and keyboard click.
+// Use one input event family at a time, with a click fallback for accessibility.
 function r711BindMic(b,c,getCall){
-  b.dataset.r711Mic='true';let start=null,handled=false,lastTouch=-Infinity;
+  b.dataset.r711Mic='true';let start=null,lastTouch=-Infinity;
   const activate=()=>{const a=getCall();if(!a)return;void r705ToggleMic(c,a).catch(()=>toast(r65T('No se pudo cambiar el micrófono. Revisa el permiso de audio.','Could not change the microphone. Check audio permission.')));};
-  const begin=(x,y)=>{start={x,y};handled=false;};
-  const finish=(x,y,e)=>{
-    if(handled){if(e.cancelable)e.preventDefault();e.stopPropagation();return;}
-    const p=start;start=null;if(!p||Math.hypot(x-p.x,y-p.y)>18)return;
-    const r=b.getBoundingClientRect();if(x<r.left-4||x>r.right+4||y<r.top-4||y>r.bottom+4)return;
-    handled=true;lastTouch=performance.now();if(e.cancelable)e.preventDefault();e.stopPropagation();activate();
-  };
-  b.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&e.isPrimary!==false)begin(e.clientX,e.clientY);},true);
-  b.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'&&e.isPrimary!==false)finish(e.clientX,e.clientY,e);},true);
-  b.addEventListener('pointercancel',()=>{start=null;});
-  b.addEventListener('touchstart',e=>{if(e.touches.length===1){const p=e.changedTouches[0];begin(p.clientX,p.clientY);}else start=null;},{passive:true});
-  b.addEventListener('touchend',e=>{const p=e.changedTouches[0];if(p)finish(p.clientX,p.clientY,e);},{passive:false,capture:true});
-  b.addEventListener('touchcancel',()=>{start=null;});
-  b.addEventListener('click',e=>{e.stopPropagation();if(performance.now()-lastTouch<750&&(e.detail!==0||e.sourceCapabilities?.firesTouchEvents)){e.preventDefault();return;}activate();},true);
+  const finish=(x,y,e)=>{const p=start;start=null;if(!p||Math.hypot(x-p.x,y-p.y)>24)return;const r=b.getBoundingClientRect();if(x<r.left-6||x>r.right+6||y<r.top-6||y>r.bottom+6)return;lastTouch=performance.now();if(e.cancelable)e.preventDefault();e.stopPropagation();activate();};
+  if(window.PointerEvent){
+    b.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&e.isPrimary!==false){start={x:e.clientX,y:e.clientY,id:e.pointerId};}},true);
+    b.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'&&e.isPrimary!==false&&start?.id===e.pointerId)finish(e.clientX,e.clientY,e);},true);
+    b.addEventListener('pointercancel',()=>{start=null;});
+  }else{
+    b.addEventListener('touchstart',e=>{const p=e.changedTouches[0];start=e.touches.length===1?{x:p.clientX,y:p.clientY}:null;},{passive:true});
+    b.addEventListener('touchend',e=>{const p=e.changedTouches[0];if(p)finish(p.clientX,p.clientY,e);},{passive:false,capture:true});
+    b.addEventListener('touchcancel',()=>{start=null;});
+  }
+  b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')lastTouch=-Infinity;});
+  b.addEventListener('click',e=>{e.stopPropagation();if(performance.now()-lastTouch<750){e.preventDefault();return;}activate();},true);
 }
 function r711MicButton(id,c,getCall){const b=document.createElement('button');b.type='button';b.id=id;b.className='outline';b.append(r704Icon('mic'));b.dataset.r709Icon='mic';r711BindMic(b,c,getCall);return b;}
 function r705Senders(a,kind,connected=false){
@@ -5974,7 +5987,7 @@ function r705Senders(a,kind,connected=false){
   });
 }
 async function r705Swap(a,kind,track,needLive=false){
-  if(kind==='audio'&&track){while(a.micDetach)await a.micDetach;if(a.micMuted||!r705TrackLive(track))return;}
+  if(kind==='audio'&&track){if(!r705TrackLive(track))return;track.enabled=!a.micMuted;}
   const entries=r705Senders(a,kind).map(({pc,sender})=>({pc,sender,previous:sender.track||null}));
   if(needLive&&!entries.some(x=>x.pc.connectionState==='connected'))throw Error('SHARE_LINK');
   const replace=x=>Promise.resolve().then(()=>x.sender.replaceTrack(track));
@@ -6012,15 +6025,15 @@ async function r705ChangeMic(c,a,deviceId='',activate=false){
   r67UpdateMedia(a);
   let part;
   try{
-    while(a.micDetach)await a.micDetach;
     if(!r705Alive(c,a)||a.micMuted)return;
     part=await r67Capture('audio',deviceId);
     const next=part?.getAudioTracks().find(r705TrackLive);
     if(!next)throw Error('MIC_CAPTURE');
-    if(!r705Alive(c,a)||a.micMuted)return;
-    next.enabled=true;a.micCandidate=next;
+    if(!r705Alive(c,a))return;
+    next.enabled=!a.micMuted;a.micCandidate=next;
     await r705Swap(a,'audio',next);
-    if(!r705Alive(c,a)||a.micMuted||!r705TrackLive(next))return;
+    if(!r705Alive(c,a)||!r705TrackLive(next))return;
+    next.enabled=!a.micMuted;
     const old=a.stream.getAudioTracks();
     for(const track of old){a.stream.removeTrack(track);track.stop();}
     a.stream.addTrack(next);part.removeTrack(next);
@@ -6153,6 +6166,7 @@ function r705DockCall(c,boardId=null){
     }
     render();window.scrollTo(0,0);
   }else r705BoardView(c);
+  r721ResumeAudio(a);
   return true;
 }
 function r705RestoreContext(c){
@@ -6180,7 +6194,7 @@ function r705ReturnCall(c){
   if(!c.callOnly&&role==='child'&&c.session.user.role==='caregiver'){role='parent';adult=true;screen='adult';rerender=true;}
   c.docked=false;r705ClearDockLayout(c);$('#r66Dock')?.remove();dialog.classList?.add('r718-tele');dialog.showModal();
   if(rerender)render();
-  r705BoardView(c);r684SetView(c,a,a.expandedView);r705RemoteBoards(c,a);
+  r705BoardView(c);r684SetView(c,a,a.expandedView);r705RemoteBoards(c,a);r721ResumeAudio(a);
 }
 function r705ClearDockLayout(c){c.dockCleanup?.();c.dockCleanup=null;c.dockResize?.disconnect();c.dockResize=null;document.body.style.removeProperty('--r705-dock-space');}
 function r705ReleaseDock(c){
@@ -6521,8 +6535,8 @@ function r705StopMedia(a){
   r705Channels(a).clear();
 }
 
-R26_MANUAL.push(['27 · Micrófono, tablero y pantalla','Silencia o activa tu propio micrófono desde la barra de llamada. Nadie más puede cambiarlo. Pulsa Tablero infantil para abrir tu tablero vinculado y mantener la llamada en una franja flotante. Solo se envía si eliges Compartir tablero, y no se envían fotos privadas. Usa Compartir → Compartir pantalla o ventana desde Windows o un navegador de escritorio compatible, selecciona la ventana y usa Detener pantalla al terminar. La captura de pantalla completa no está disponible en la aplicación Android; sí puede abrir y recibir el tablero compartido.']);
-R30_MANUAL_EN.push(['27 · Microphone, board and screen','Mute or unmute your own microphone in the call toolbar. Nobody else can change it. Open the linked child board with Child board; the call stays in a floating strip. Only Share board sends it; private photos are not sent. On Windows or a compatible desktop browser choose Share → Share screen or window, select the window and choose Stop screen when done. Full device capture is not available in the Android app; board sharing works independently.']);
+R26_MANUAL.push(['27 · Micrófono, tablero y pantalla','Silencia o activa tu propio micrófono desde la barra de llamada. Nadie más puede cambiarlo. Al silenciar, se envía silencio sin liberar la captura del dispositivo; el indicador de privacidad del sistema puede permanecer activo. Al colgar se libera el micrófono. Pulsa Tablero infantil para abrir tu tablero vinculado y mantener la llamada en una franja flotante. Solo se envía si eliges Compartir tablero, y no se envían fotos privadas. Usa Compartir → Compartir pantalla o ventana desde Windows o un navegador de escritorio compatible, selecciona la ventana y usa Detener pantalla al terminar. La captura de pantalla completa no está disponible en la aplicación Android; sí puede abrir y recibir el tablero compartido.']);
+R30_MANUAL_EN.push(['27 · Microphone, board and screen','Mute or unmute your own microphone in the call toolbar. Nobody else can change it. Muting sends silence without releasing device capture; the system privacy indicator may remain active. Hanging up releases the microphone. Open the linked child board with Child board; the call stays in a floating strip. Only Share board sends it; private photos are not sent. On Windows or a compatible desktop browser choose Share → Share screen or window, select the window and choose Stop screen when done. Full device capture is not available in the Android app; board sharing works independently.']);
 
 // R70.8: local microphone control and per-action, consent-based settings assistance.
 function r711PaintMic(b,a){if(!b||!a)return;const live=r711AudioTracks(a),pending=!!(a.micSwitch||a.retrying||a.mediaPending),muted=!!a.micMuted||(!live.length&&!pending);const label=muted?r65T('Activar mi micrófono','Unmute my microphone'):r65T('Silenciar mi micrófono','Mute my microphone');r709ActionIcon(b,muted?'micOff':'mic');r709ActionLabel(b,label);b.setAttribute('aria-pressed',String(muted));b.disabled=false;b.dataset.micPending=String(pending);}

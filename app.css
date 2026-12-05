@@ -1030,3 +1030,17 @@ body.r66-call-active #main,body.r705-board-docked #main{padding-bottom:var(--r70
 
 /* R70.20: dedicated microphone gesture; do not let WebView turn the tap into a scroll. */
 #r65Call #r67-audio,#r66Dock #r708DockMic{touch-action:none!important; -webkit-tap-highlight-color:transparent;isolation:isolate}
+
+/* R70.21: compact and stable call controls, including older EMUI WebViews. */
+#r65Call .r721-audio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;}
+#modal.r718-tele{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);}
+#modal.r718-tele.r684-expanded{height:calc(100vh - 12px);height:calc(100dvh - 12px);max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);}
+#r65Call.r704-call,#r704Stage,.r704-toolbar,.r704-call-summary,.r704-media,.r704-panel,.r68-control-grid{min-width:0;max-width:100%;box-sizing:border-box;}
+#r65Call.r704-call .r704-toolbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;}
+#r65Call.r704-call .r704-toolbar button{flex:0 0 46px;min-width:46px;width:46px;min-height:46px;height:46px;max-width:100%;touch-action:manipulation;}
+#r65Call #r721Listen[data-audio-blocked=true]{outline:2px solid #f5c85b;outline-offset:1px;}
+#r65Call #r67-audio[aria-pressed=true],#r66Dock #r708DockMic[aria-pressed=true]{background:#8a303b!important;color:#fff!important;border-color:#e4a8af!important;}
+#r65Call .r704-call-summary strong,#r65Call .r704-call-summary p,#r65Call .r704-media-caption{overflow-wrap:anywhere;}
+#modal.r718-tele #r65Contacts{max-height:56vh;max-height:56dvh;}
+@media(max-width:720px){#modal.r718-tele #r65Contacts{max-height:24vh;max-height:24dvh;}#modal.r718-tele #r65Contact{grid-template-columns:minmax(0,1fr) auto;}#modal.r718-tele #r704Stage{grid-auto-rows:clamp(125px,26vh,260px);grid-auto-rows:clamp(125px,26dvh,260px);}#modal.r718-tele #r65Call .r704-toolbar{gap:6px;padding:8px 2px;}}
+@media(max-width:360px){#modal.r718-tele #r65Contact{grid-template-columns:minmax(0,1fr);}#modal.r718-tele #r65Contact .r65-actions{justify-content:start;}#r65Call .r704-call-head{flex-wrap:wrap;}#r65Call .r704-indicators{flex-wrap:wrap;}#r65Call .r68-control-grid{grid-template-columns:minmax(0,1fr);}}

@@ -1044,3 +1044,6 @@ body.r66-call-active #main,body.r705-board-docked #main{padding-bottom:var(--r70
 #modal.r718-tele #r65Contacts{max-height:56vh;max-height:56dvh;}
 @media(max-width:720px){#modal.r718-tele #r65Contacts{max-height:24vh;max-height:24dvh;}#modal.r718-tele #r65Contact{grid-template-columns:minmax(0,1fr) auto;}#modal.r718-tele #r704Stage{grid-auto-rows:clamp(125px,26vh,260px);grid-auto-rows:clamp(125px,26dvh,260px);}#modal.r718-tele #r65Call .r704-toolbar{gap:6px;padding:8px 2px;}}
 @media(max-width:360px){#modal.r718-tele #r65Contact{grid-template-columns:minmax(0,1fr);}#modal.r718-tele #r65Contact .r65-actions{justify-content:start;}#r65Call .r704-call-head{flex-wrap:wrap;}#r65Call .r704-indicators{flex-wrap:wrap;}#r65Call .r68-control-grid{grid-template-columns:minmax(0,1fr);}}
+
+/* R70.22 tutorial: no autoplay, responsive player, keyboard-friendly controls */
+.r7022-tutorial{padding:14px;margin:12px 0 18px;border:1px solid var(--border,#b6c8ca);border-radius:16px;min-width:0;max-width:100%;box-sizing:border-box}.r7022-tutorial h3{margin:0 0 8px}.r7022-tutorial video{display:block;width:100%;max-height:50vh;background:#142d42;border-radius:10px;margin:12px 0}.r7022-tutorial select{width:100%;max-width:100%}.r7022-tutorial button{min-height:44px;max-width:100%;white-space:normal}#r7022Player[hidden]{display:none!important}
